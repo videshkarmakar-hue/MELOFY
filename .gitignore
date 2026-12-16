@@ -1,35 +1,106 @@
-# Gradle files
-.gradle/
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java and Python compiled files
+*.class
+__pycache__/
+*.pyc
+
+# Generated build files
 build/
-.kotlin/
+**/build/
+.gradle/
 
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+.navigation/
 captures/
 .externalNativeBuild/
 .cxx/
-*.aab
-*.apk
-output-metadata.json
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+# Local configuration file (contains SDK location, private tokens)
+local.properties
+
+# Log files
+*.log
 
 # Keystore files
 *.jks
 *.keystore
+*.p12
+*.pem
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+# OS & Tooling
+.DS_Store
+Thumbs.db
+.acside/
+.codex/
+.codex*
+*.codex
+*.codex*
+*.pid
+*.exe
+*.raw
+*.obj
 
-# Android Profiling
-*.hprof
+# Credentials & Environment
+Screenshot/release.jks
+keystore_credentials.txt
+.env
+.wrangler/
+.gradle_home/
+# Bundled provider modules (.lwp packages)
+app/src/main/assets/modules/
+*.lwp
+tools/*
+provider.js
+# Single raw provider source at repo base only (plaintext JSON, encrypted at build)
+provider.json
+# Local Kotlin daemon state
+.kotlin/
+# Native generated secrets (CI only, never commit)
+app/src/main/cpp/SecretsBridge_generated.h
+
+
+# Addon service & credentials (never commit)
+melofy-addon-service/
+*.zip
+credentials_backup*
+
+# Isolated git worktrees (never commit their contents)
+.worktrees/
+
+# Standalone Telemetry Repository (separated to videshkarmakar/MELOFY-Telemetry)
+melofy-live/
+
+# Standalone Jam Sync Repository (separated to videshkarmakar/MELOFY-Jam)
+melofy-jam/
+
+# Superpowers artifacts and documentation
+docs/superpowers/
+.superpowers/
+
+# Reference screenshots and zip archives
+reference screenshot/
+reference zip/
+reference apk/
+
+
+320kbps-addon/
+plan.md
+
+.agents/
+builds/
+
+.impeccable/
+scratch/
+
+# Wrapped web prototype (reference only, do not commit)
+wrapped-prototype/
