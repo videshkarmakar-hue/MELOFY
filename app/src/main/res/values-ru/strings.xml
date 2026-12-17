@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Больше от нас</string>
     <string name="settings_diagnostics">Экспорт диагностики</string>
     <string name="settings_diagnostics_sub">Поделиться журналами для решения проблем</string>
-    <string name="settings_source_code">Исходный код</string>
     <string name="settings_desktop_app">Скачать приложение для рабочего стола</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Отмена</string>

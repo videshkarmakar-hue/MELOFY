@@ -273,7 +273,6 @@
     <string name="settings_more_from_us">Meer van ons</string>
     <string name="settings_diagnostics">Voer diagnostiek uit</string>
     <string name="settings_diagnostics_sub">Deel logboeke vir probleemoplossing</string>
-    <string name="settings_source_code">Bronkode</string>
     <string name="settings_desktop_app">Laai rekenaarprogram af</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Kanselleer</string>

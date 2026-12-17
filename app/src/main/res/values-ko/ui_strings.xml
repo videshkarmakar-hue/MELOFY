@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"먼저 계정을 연결하세요"</string>
     <string name="set_account" formatted="false">"Spotify 계정 연결"</string>
     <string name="mod_connect_sub" formatted="false">"개인 또는 사용자 정의 애드온 서버 URL에 연결"</string>
-    <string name="profile_connect_with_us" formatted="false">"우리와 연결"</string>
     <string name="set_connected" formatted="false">"연결됨"</string>
     <string name="set_connected_sp_dc" formatted="false">"연결됨(sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Last.fm에 연결하는 중…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"베이스 드롭을 위한 최대 강도의 펄스."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"전체 화면 가사"</string>
     <string name="profile_get_better_recommendations" formatted="false">"더 나은 추천 받기"</string>
-    <string name="set_community_support_sub" formatted="false">"실시간 지원을 받고, 버그를 보고하고, 새 릴리스를 발견하고, 개발자 커뮤니티와 직접 소통하세요."</string>
     <string name="set_haptic_mode" formatted="false">"햅틱 모드"</string>
     <string name="haptics_usb_paused" formatted="false">"Bit-Perfect USB DAC 바이패스가 활성화된 동안 햅틱이 정지됩니다."</string>
     <string name="set_hardware" formatted="false">"하드웨어"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"독립적인 템포 및 피치 스트레치"</string>
     <string name="set_india" formatted="false">"인도"</string>
     <string name="player_intensity" formatted="false">"강도"</string>
-    <string name="profile_join_support" formatted="false">"지원에 참여하세요"</string>
     <string name="set_sync_library_sub" formatted="false">"YT Music 라이브러리를 MELOFY와 동기화 상태로 유지하세요"</string>
     <string name="player_kick_cue_value_ms">"킥 큐 +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm는 서명된 세션을 통한 스크롤만 허용하며, 브라우저 없이 이를 얻을 수 있는 유일한 방법은 비밀번호를 사용하는 것입니다. HTTPS를 통해 Last.fm로 직접 한 번 전송되며 저장되지 않습니다."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"음악 햅틱"</string>
     <string name="haptics_native_filters" formatted="false">"노래 전체에 대한 네이티브입니다. 필터용 DSP"</string>
     <string name="profile_browser_hint" formatted="false">"링크를 열 수 있는 브라우저가 없습니다."</string>
-    <string name="profile_no_browser" formatted="false">"브라우저나 텔레그램 앱을 사용할 수 없습니다."</string>
     <string name="video_no_match_hint" formatted="false">"일치하는 가능성이 있는 항목이 없습니다. 위에 정확한 YouTube 링크를 붙여넣으세요."</string>
     <string name="pl_create_hint" formatted="false">"아직 재생목록이 없습니다. 아래에서 첫 번째 재생목록을 만들어보세요."</string>
     <string name="profile_ok_thanks" formatted="false">"알았어, 고마워"</string>

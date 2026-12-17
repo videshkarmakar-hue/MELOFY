@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Bizden Daha Fazlası</string>
     <string name="settings_diagnostics">Tanılama verisini dışa aktar</string>
     <string name="settings_diagnostics_sub">Sorun giderme için günlükleri paylaşın</string>
-    <string name="settings_source_code">Kaynak Kodu</string>
     <string name="settings_desktop_app">Masaüstü Uygulamasını İndir</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Vazgeç</string>

@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Zuerst ein Konto verbinden"</string>
     <string name="set_account" formatted="false">"Spotify-Konto verbinden"</string>
     <string name="mod_connect_sub" formatted="false">"Verbinden Sie sich mit Ihrer persönlichen oder benutzerdefinierten Addon-Server-URL"</string>
-    <string name="profile_connect_with_us" formatted="false">"Mit uns verbinden"</string>
     <string name="set_connected" formatted="false">"Verbunden"</string>
     <string name="set_connected_sp_dc" formatted="false">"Verbunden (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Verbindung zu Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Vollfeste Pulse für Bass-Tropfen."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Vollbild-Texte"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Erhalte bessere Empfehlungen"</string>
-    <string name="set_community_support_sub" formatted="false">"Erhalten Sie Hilfe in Echtzeit, melden Sie Fehler, entdecken Sie neue Releases und verbinden Sie sich direkt mit der Entwicklergemeinschaft."</string>
     <string name="set_haptic_mode" formatted="false">"Haptischer Modus"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptics suspendiert, während Bit-Perfect USB DAC Bypass aktiv ist"</string>
     <string name="set_hardware" formatted="false">"Hardware"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Unabhängiges Tempo und Neigungsstrecke"</string>
     <string name="set_india" formatted="false">"Indien"</string>
     <string name="player_intensity" formatted="false">"Intensität"</string>
-    <string name="profile_join_support" formatted="false">"Support beitreten"</string>
     <string name="set_sync_library_sub" formatted="false">"Behalte deine YT Musikbibliothek synchronisiert mit MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm erlaubt nur das Scrobbeln durch eine signierte Sitzung, und der einzige Weg, eine ohne Browser zu bekommen, ist mit Ihrem Passwort. Es wird einmal direkt über HTTPS an Last.fm gesendet und nie gespeichert."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Musik-Haptik"</string>
     <string name="haptics_native_filters" formatted="false">"Native für den ganzen Song; DSP für Filter"</string>
     <string name="profile_browser_hint" formatted="false">"Kein Browser zum Öffnen des Links verfügbar"</string>
-    <string name="profile_no_browser" formatted="false">"Kein Browser oder Telegram-App verfügbar"</string>
     <string name="video_no_match_hint" formatted="false">"Keine Treffer gefunden. Fügen Sie den exakten YouTube-Link oben ein."</string>
     <string name="pl_create_hint" formatted="false">"Noch keine Wiedergabelisten. Erstellen Sie Ihre erste Wiedergabeliste unten."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, danke"</string>

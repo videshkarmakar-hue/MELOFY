@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Још од нас</string>
     <string name="settings_diagnostics">Извези дијагностику</string>
     <string name="settings_diagnostics_sub">Поделите евиденције за решавање проблема</string>
-    <string name="settings_source_code">Изворни код</string>
     <string name="settings_desktop_app">Преузми десктоп апликацију</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Откажи</string>

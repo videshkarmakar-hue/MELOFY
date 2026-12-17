@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"请先连接账号"</string>
     <string name="set_account" formatted="false">"连接 Spotify 账号"</string>
     <string name="mod_connect_sub" formatted="false">"连接个人或自定义扩展服务器地址"</string>
-    <string name="profile_connect_with_us" formatted="false">"联系我们"</string>
     <string name="set_connected" formatted="false">"已连接"</string>
     <string name="set_connected_sp_dc" formatted="false">"已连接（sp_dc）"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"正在连接 Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"适合重低音的强劲脉冲。"</string>
     <string name="player_fullscreen_lyrics" formatted="false">"全屏歌词"</string>
     <string name="profile_get_better_recommendations" formatted="false">"获取更合适的推荐"</string>
-    <string name="set_community_support_sub" formatted="false">"获取实时帮助、反馈问题、发现新版本，并直接与开发者社区交流。"</string>
     <string name="set_haptic_mode" formatted="false">"触感模式"</string>
     <string name="haptics_usb_paused" formatted="false">"Bit-Perfect USB DAC 直通输出启用时暂停触感反馈"</string>
     <string name="set_hardware" formatted="false">"硬件"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"独立调整速度与音高"</string>
     <string name="set_india" formatted="false">"印度"</string>
     <string name="player_intensity" formatted="false">"强度"</string>
-    <string name="profile_join_support" formatted="false">"加入支持社区"</string>
     <string name="set_sync_library_sub" formatted="false">"让 YouTube Music 资料库与 MELOFY 保持同步"</string>
     <string name="player_kick_cue_value_ms">"底鼓起始点 +%1$s 毫秒"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm 仅允许通过已签名的会话提交听歌记录；不使用浏览器时，需要密码获取会话。密码仅通过 HTTPS 直接发送给 Last.fm 一次，绝不会保存。"</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"音乐触感"</string>
     <string name="haptics_native_filters" formatted="false">"整首使用原生引擎，滤波使用 DSP"</string>
     <string name="profile_browser_hint" formatted="false">"没有可用于打开链接的浏览器"</string>
-    <string name="profile_no_browser" formatted="false">"未找到浏览器或 Telegram 应用"</string>
     <string name="video_no_match_hint" formatted="false">"未找到可能的匹配项，请在上方粘贴准确的 YouTube 链接。"</string>
     <string name="pl_create_hint" formatted="false">"还没有播放列表，在下方创建第一个吧。"</string>
     <string name="profile_ok_thanks" formatted="false">"好的，谢谢"</string>

@@ -223,7 +223,7 @@ open class MainShellActivity : androidx.fragment.app.FragmentActivity() {
                             PlayerHost(
                                 hasBottomNavigation = hasBottomNavigation,
                                 material3NavigationEnabled = themeState.md3NavBar,
-                                hideMiniPlayer = isJamScreen || isWrappedScreen || currentRoute == Screen.DesktopRemote.route,
+                                hideMiniPlayer = isJamScreen || isWrappedScreen,
                                 webContentScreen = isWebLoginScreen,
                             ) {
                                 MELOFYNavHost(navController)

@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Conectează mai întâi un cont"</string>
     <string name="set_account" formatted="false">"Conectare cont Spotify"</string>
     <string name="mod_connect_sub" formatted="false">"Conectează-te la URL-ul serverului tău personal sau personalizat Addon"</string>
-    <string name="profile_connect_with_us" formatted="false">"Conectează-te cu noi"</string>
     <string name="set_connected" formatted="false">"Conectat"</string>
     <string name="set_connected_sp_dc" formatted="false">"Conectat (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Se conectează la Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Pulsuri de rezistenţă completă pentru picăturile de bas"</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Versuri ecran complet"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Obțineți recomandări mai bune"</string>
-    <string name="set_community_support_sub" formatted="false">"Primește asistență în timp real, raportează erori, descoperă noi versiuni și conectează-te direct cu comunitatea dezvoltatorilor."</string>
     <string name="set_haptic_mode" formatted="false">"Mod Haptic"</string>
     <string name="haptics_usb_paused" formatted="false">"Hapticele au fost suspendate în timp ce bypass USB Bit-Perfect USB este activ"</string>
     <string name="set_hardware" formatted="false">"Hardware"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Tempo independent şi teren"</string>
     <string name="set_india" formatted="false">"India"</string>
     <string name="player_intensity" formatted="false">"Intensitate"</string>
-    <string name="profile_join_support" formatted="false">"Alătură-te suportului"</string>
     <string name="set_sync_library_sub" formatted="false">"Păstrează-ți biblioteca de muzică YT sincronizată cu MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm permite doar scrobbling printr-o sesiune semnată, iar singura modalitate de a obține unul fără browser este parola ta. Este trimis o singură dată, direct la Last.fm peste HTTPS, și nu a fost niciodată stocat."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Haptice muzicale"</string>
     <string name="haptics_native_filters" formatted="false">"Nativ pentru melodia întreagă; DSP pentru filtre"</string>
     <string name="profile_browser_hint" formatted="false">"Nici un browser disponibil pentru a deschide link-ul"</string>
-    <string name="profile_no_browser" formatted="false">"Nici un browser sau Telegramă disponibilă"</string>
     <string name="video_no_match_hint" formatted="false">"Nici o potrivire probabilă găsită. Lipiţi exact linkul YouTube de mai sus."</string>
     <string name="pl_create_hint" formatted="false">"Nicio listă de redare încă. Creează-ți prima ta listă de redare mai jos."</string>
     <string name="profile_ok_thanks" formatted="false">"Bine, mulțumesc"</string>

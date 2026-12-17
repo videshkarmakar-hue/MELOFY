@@ -1,0 +1,37 @@
+name: MELOFY Automatic Repository Sync
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout MELOFY
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Git config
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync repository
+        run: |
+          echo "Starting MELOFY repository sync..."
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto Update: $(date +%Y-%m-%d\ %H:%M:%S)"
+            git push origin main
+            echo "Sync completed successfully."
+          else
+            echo "No changes to commit."
+          fi

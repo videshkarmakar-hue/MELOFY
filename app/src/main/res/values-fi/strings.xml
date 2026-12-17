@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Lisää Meiltä</string>
     <string name="settings_diagnostics">Vie diagnostiikka</string>
     <string name="settings_diagnostics_sub">Jaa lokit vianmääritykseen</string>
-    <string name="settings_source_code">Lähdekoodi</string>
     <string name="settings_desktop_app">Lataa Työpöytäsovellus</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Peruuta</string>

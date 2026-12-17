@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">المزيد منا</string>
     <string name="settings_diagnostics">تصدير التشخيص</string>
     <string name="settings_diagnostics_sub">مشاركة السجلات لاستكشاف الأخطاء</string>
-    <string name="settings_source_code">الشيفرة المصدرية</string>
     <string name="settings_desktop_app">تنزيل تطبيق سطح المكتب</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">إلغاء</string>

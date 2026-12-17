@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Connecteu primer un compte"</string>
     <string name="set_account" formatted="false">"Connecta el compte Spotify"</string>
     <string name="mod_connect_sub" formatted="false">"Connecteu-vos a l'URL del vostre servidor de complements personal o personalitzat"</string>
-    <string name="profile_connect_with_us" formatted="false">"Connecta't amb nosaltres"</string>
     <string name="set_connected" formatted="false">"Connectat"</string>
     <string name="set_connected_sp_dc" formatted="false">"Connectat (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"S'està connectant a Last.fm..."</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Polsos de força total per a caigudes de baix."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Lletres de pantalla completa"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Obteniu millors recomanacions"</string>
-    <string name="set_community_support_sub" formatted="false">"Obteniu assistència en temps real, informeu d'errors, descobriu noves versions i connecteu-vos directament amb la comunitat de desenvolupadors."</string>
     <string name="set_haptic_mode" formatted="false">"Mode hàptic"</string>
     <string name="haptics_usb_paused" formatted="false">"Hàptics suspesos mentre el bypass Bit-Perfect USB DAC està actiu"</string>
     <string name="set_hardware" formatted="false">"Maquinari"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Tempo independent i estirament de to"</string>
     <string name="set_india" formatted="false">"Índia"</string>
     <string name="player_intensity" formatted="false">"Intensitat"</string>
-    <string name="profile_join_support" formatted="false">"Uneix-te al suport"</string>
     <string name="set_sync_library_sub" formatted="false">"Manteniu la vostra biblioteca YT Music sincronitzada amb MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm només permet navegar per una sessió signada i l'única manera d'aconseguir-ne una sense navegador és amb la vostra contrasenya. S'envia una vegada, directament a Last.fm per HTTPS i mai s'emmagatzema."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Hàptica musical"</string>
     <string name="haptics_native_filters" formatted="false">"Natiu per a la cançó sencera; DSP per a filtres"</string>
     <string name="profile_browser_hint" formatted="false">"No hi ha navegador disponible per obrir l'enllaç"</string>
-    <string name="profile_no_browser" formatted="false">"No hi ha cap navegador ni aplicació de Telegram disponible"</string>
     <string name="video_no_match_hint" formatted="false">"No s'han trobat coincidències probables. Enganxeu l'enllaç exacte de YouTube anterior."</string>
     <string name="pl_create_hint" formatted="false">"Encara no hi ha llistes de reproducció. Crea la teva primera llista de reproducció a continuació."</string>
     <string name="profile_ok_thanks" formatted="false">"D'acord, gràcies"</string>

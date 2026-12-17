@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Mer fra oss</string>
     <string name="settings_diagnostics">Eksporter diagnostikk</string>
     <string name="settings_diagnostics_sub">Del logger for feilsøking</string>
-    <string name="settings_source_code">Kildekode</string>
     <string name="settings_desktop_app">Last ned skrivebordsappen</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Avbryt</string>

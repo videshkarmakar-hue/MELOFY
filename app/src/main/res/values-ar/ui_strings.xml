@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"اربط حسابًا أولًا"</string>
     <string name="set_account" formatted="false">"ربط حساب سبوتيفاي"</string>
     <string name="mod_connect_sub" formatted="false">"الاتصال بعنوان URL لخادم الملحقات الشخصي أو المخصص"</string>
-    <string name="profile_connect_with_us" formatted="false">"تواصل معنا"</string>
     <string name="set_connected" formatted="false">"متصل"</string>
     <string name="set_connected_sp_dc" formatted="false">"متصل (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"جارٍ الاتصال بـ Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"نبضات بكامل القوة لانخفاضات الجهير."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"كلمات الأغاني بملء الشاشة"</string>
     <string name="profile_get_better_recommendations" formatted="false">"احصل على توصيات أفضل"</string>
-    <string name="set_community_support_sub" formatted="false">"احصل على مساعدة فورية، وأبلغ عن الأخطاء، واكتشف الإصدارات الجديدة، وتواصل مباشرة مع مجتمع المطورين."</string>
     <string name="set_haptic_mode" formatted="false">"وضع الاهتزاز"</string>
     <string name="haptics_usb_paused" formatted="false">"الاهتزاز معلّق أثناء تفعيل تجاوز Bit-Perfect لـ USB DAC"</string>
     <string name="set_hardware" formatted="false">"العتاد"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"تعديل مستقل للإيقاع وطبقة الصوت"</string>
     <string name="set_india" formatted="false">"الهند"</string>
     <string name="player_intensity" formatted="false">"الشدة"</string>
-    <string name="profile_join_support" formatted="false">"انضم إلى مجموعة الدعم"</string>
     <string name="set_sync_library_sub" formatted="false">"أبقِ مكتبة يوتيوب ميوزك متزامنة مع لاست ويڤ"</string>
     <string name="player_kick_cue_value_ms">"نقطة بدء الكيك +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"لا يسمح Last.fm بتسجيل الاستماع إلا عبر جلسة موقّعة، والطريقة الوحيدة للحصول عليها دون متصفح هي باستخدام كلمة المرور. تُرسل مرة واحدة مباشرة إلى Last.fm عبر HTTPS ولا يتم حفظها أبدًا."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"اهتزاز الموسيقى"</string>
     <string name="haptics_native_filters" formatted="false">"أصلي للأغنية كاملة; وDSP للمرشحات"</string>
     <string name="profile_browser_hint" formatted="false">"لا يتوفر متصفح لفتح الرابط"</string>
-    <string name="profile_no_browser" formatted="false">"لا يتوفر متصفح أو تطبيق Telegram"</string>
     <string name="video_no_match_hint" formatted="false">"لم يتم العثور على تطابقات محتملة. الصق رابط يوتيوب الصحيح أعلاه."</string>
     <string name="pl_create_hint" formatted="false">"لا توجد قوائم تشغيل بعد. أنشئ قائمة التشغيل الأولى أدناه."</string>
     <string name="profile_ok_thanks" formatted="false">"حسنًا، شكرًا"</string>

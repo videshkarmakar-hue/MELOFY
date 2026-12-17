@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Mer från oss</string>
     <string name="settings_diagnostics">Exportera diagnostik</string>
     <string name="settings_diagnostics_sub">Dela loggar för felsökning</string>
-    <string name="settings_source_code">Källkod</string>
     <string name="settings_desktop_app">Ladda ner skrivbordsappen</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Avbryt</string>

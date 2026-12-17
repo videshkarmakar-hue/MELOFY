@@ -35,6 +35,8 @@ import com.videshkarmakar.melofy.data.model.AuthState
 import com.videshkarmakar.melofy.ui.auth.AuthViewModel
 import com.videshkarmakar.melofy.ui.auth.LoginScreen
 import com.videshkarmakar.melofy.ui.settings.SettingsScreen
+import com.videshkarmakar.melofy.ui.settings.DeveloperCreditsScreen
+import com.videshkarmakar.melofy.ui.settings.AppInfoScreen
 import com.videshkarmakar.melofy.ui.search.SearchScreen
 import com.videshkarmakar.melofy.ui.discover.DiscoverScreen
 import com.videshkarmakar.melofy.ui.genres.GenresScreen
@@ -42,6 +44,8 @@ import com.videshkarmakar.melofy.ui.shell.MainShell
 import com.videshkarmakar.melofy.ui.common.PredictiveBackScreen
 import com.videshkarmakar.melofy.ui.common.ExpressiveMotion
 import com.videshkarmakar.melofy.ui.genres.GenreExplorer
+import com.videshkarmakar.melofy.ui.onboarding.GreetingScreen
+import com.videshkarmakar.melofy.ui.update.ForcedUpdateHost
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -49,6 +53,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 /** Thin bridge so MELOFYNavHost (a plain composable, no direct Hilt
  *  singleton access) can observe GenreExplorer's pending genre and
@@ -72,7 +77,7 @@ class AppRouteNavBridge @Inject constructor(val routeNavigator: AppRouteNavigato
 @HiltViewModel
 class LaunchGateViewModel @Inject constructor(
     authRepository: com.videshkarmakar.melofy.data.repository.AuthRepository,
-    sessionPreferences: com.videshkarmakar.melofy.data.local.SessionPreferences,
+    private val sessionPreferences: com.videshkarmakar.melofy.data.local.SessionPreferences,
     ytAuthManager: com.videshkarmakar.melofy.data.ytmusic.YtMusicAuthManager,
     settingsPreferences: SettingsPreferences,
 ) : ViewModel() {
@@ -100,6 +105,13 @@ class LaunchGateViewModel @Inject constructor(
             started = kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5_000),
             initialValue = GateTarget.Loading,
         )
+
+    /** `null` until DataStore has loaded; the greeting only shows on `false`. */
+    val greetingSeen = sessionPreferences.greetingSeen
+
+    fun markGreetingSeen() {
+        viewModelScope.launch { sessionPreferences.setGreetingSeen(true) }
+    }
 }
 
 private var lastPopTimeMs = 0L
@@ -210,6 +222,13 @@ fun MELOFYNavHost(
             KeptShell(navController, shellEntry, shellStateHolder, visibleEntries)
         }
         RootNavHost(navController)
+        // Forced in-app update: mounted above every destination so a ready
+        // update blocks all screens until it is installed. Suppressed on
+        // the launch gate itself; the check still runs and the prompt
+        // appears as soon as the shell (or any pushed screen) is shown.
+        ForcedUpdateHost(
+            enabled = currentRoute != Screen.Splash.route && currentRoute != Screen.Login.route,
+        )
     }
 }
 
@@ -282,7 +301,7 @@ private fun KeptShell(
 
 // Keep the pre-095c7db4 page motion scoped to these screens.
 private val restoredMotionRoutes = setOf(
-    Screen.Settings.route, Screen.DesktopRemote.route, Screen.ListeningStats.route,
+    Screen.Settings.route, Screen.ListeningStats.route,
     Screen.Search.route, Screen.Storage.route,
     Screen.Downloads.route, Screen.ProviderModules.route, Screen.HomeSections.route,
     Screen.ExcludedSongs.route, Screen.YouTubeImport.route, Screen.YouTubeLogin.route,
@@ -326,8 +345,9 @@ private fun RootNavHost(navController: NavHostController) {
         composable(Screen.Splash.route) {
             val gateViewModel: LaunchGateViewModel = hiltViewModel()
             val gateTarget by gateViewModel.gateTarget.collectAsStateWithLifecycle()
+            val greetingSeen by gateViewModel.greetingSeen.collectAsStateWithLifecycle()
 
-            LaunchedEffect(gateTarget) {
+            fun openTarget() {
                 when (gateTarget) {
                     LaunchGateViewModel.GateTarget.MainShell -> navController.navigate(Screen.MainShell.route) {
                         popUpTo(Screen.Splash.route) { inclusive = true }
@@ -337,6 +357,16 @@ private fun RootNavHost(navController: NavHostController) {
                     }
                     LaunchGateViewModel.GateTarget.Loading -> Unit // keep waiting
                 }
+            }
+
+            LaunchedEffect(gateTarget, greetingSeen) {
+                if (gateTarget != LaunchGateViewModel.GateTarget.Loading && greetingSeen == true) openTarget()
+            }
+
+            // First launch only: greet the user between the system splash and
+            // the app. Continue persists the flag, which re-runs the effect above.
+            if (gateTarget != LaunchGateViewModel.GateTarget.Loading && greetingSeen == false) {
+                GreetingScreen(onContinue = gateViewModel::markGreetingSeen)
             }
         }
 
@@ -451,15 +481,21 @@ private fun RootNavHost(navController: NavHostController) {
                     onOpenSpotifyTokenImport = { navController.navigate(Screen.SpotifyTokenImport.route) },
                     onOpenExternalImport = { navController.navigate(Screen.ExternalPlaylistImport.route) },
                     onOpenJam = { navController.navigate(Screen.Jam.createRoute()) },
-                    onOpenCompanion = { navController.navigate(Screen.DesktopRemote.route) },
+                    onOpenDeveloperCredits = { navController.navigate(Screen.DeveloperCredits.route) },
+                    onOpenAppInfo = { navController.navigate(Screen.AppInfo.route) },
                 )
             }
         }
 
-        composable(Screen.DesktopRemote.route) { backStackEntry ->
-            val onBack: () -> Unit = { navController.safePopBackStack(backStackEntry) }
-            PredictiveBackScreen(onBack = onBack) {
-                com.videshkarmakar.melofy.ui.companion.CompanionScreen(onBack = onBack)
+        composable(Screen.DeveloperCredits.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                DeveloperCreditsScreen(onBack = { navController.safePopBackStack(backStackEntry) })
+            }
+        }
+
+        composable(Screen.AppInfo.route) { backStackEntry ->
+            PredictiveBackScreen(onBack = { navController.safePopBackStack(backStackEntry) }) {
+                AppInfoScreen(onBack = { navController.safePopBackStack(backStackEntry) })
             }
         }
 

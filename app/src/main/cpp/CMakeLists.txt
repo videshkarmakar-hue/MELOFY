@@ -32,6 +32,13 @@ FetchContent_Declare(
 FetchContent_GetProperties(soxr_source)
 if(NOT soxr_source_POPULATED)
     FetchContent_Populate(soxr_source)
+    # soxr 0.1.3's CMakeLists passes `EXISTS ${PROJECT_SOURCE_DIR}/lsr-tests`
+    # unquoted to cmake_dependent_option. CMake splits that path on spaces for
+    # projects under e.g. "D:/Android App/..." and configure fails. Drop the
+    # EXISTS clause; soxr's LSR tests are never built by the app.
+    file(READ "${soxr_source_SOURCE_DIR}/CMakeLists.txt" _soxr_cmake)
+    string(REPLACE "UNIX;NOT CMAKE_CROSSCOMPILING;EXISTS \${PROJECT_SOURCE_DIR}/lsr-tests;WITH_LSR_BINDINGS" "UNIX;NOT CMAKE_CROSSCOMPILING;WITH_LSR_BINDINGS" _soxr_cmake "${_soxr_cmake}")
+    file(WRITE "${soxr_source_SOURCE_DIR}/CMakeLists.txt" "${_soxr_cmake}")
     list(APPEND CMAKE_MODULE_PATH "${soxr_source_SOURCE_DIR}/cmake/Modules")
     set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
     set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)

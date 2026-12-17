@@ -42,6 +42,7 @@ class SessionPreferences @Inject constructor(
         val SESSION_KEY = stringPreferencesKey("lw_sessionkey")
         val USERNAME = stringPreferencesKey("lw_username")
         val GUEST_MODE = booleanPreferencesKey("lw_guest_mode")
+        val GREETING_SEEN = booleanPreferencesKey("lw_greeting_seen")
     }
 
     val session: StateFlow<SessionData> = dataStore.data
@@ -87,6 +88,24 @@ class SessionPreferences @Inject constructor(
         )
 
     val isGuestMode: Boolean get() = guestMode.value
+
+    /**
+     * The first-run "Thank You" greeting is shown once, before the app opens.
+     * `null` means DataStore has not loaded yet, so a returning user never sees
+     * the greeting flash while the launch gate is still resolving.
+     */
+    val greetingSeen: StateFlow<Boolean?> = dataStore.data
+        .recoverPreferences("SessionPreferences.greetingSeen")
+        .map { p -> p.readSafely(Keys.GREETING_SEEN) ?: false }
+        .stateIn(
+            scope = externalScope,
+            started = SharingStarted.Eagerly,
+            initialValue = null,
+        )
+
+    suspend fun setGreetingSeen(seen: Boolean) {
+        dataStore.edit { it[Keys.GREETING_SEEN] = seen }
+    }
 
     /** Enter account-free guest mode, clearing any stale Last.fm identity. */
     suspend fun enterGuestMode() {

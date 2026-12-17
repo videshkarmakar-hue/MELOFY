@@ -137,6 +137,13 @@ class MELOFYApplication : Application(), ImageLoaderFactory {
             runCatching { com.videshkarmakar.melofy.data.newreleases.NewReleaseNotifications.schedule(this@MELOFYApplication) }
                 .onFailure { com.videshkarmakar.melofy.diagnostics.AppLog.e("MELOFYStartup", "New release notifications unavailable", it) }
         }
+        // GitHub release check for the in-app updater: primes the cache so
+        // the next launch can prompt for a forced update immediately.
+        applicationScope.launch(Dispatchers.IO) {
+            delay(OPTIONAL_STARTUP_DELAY_MS)
+            runCatching { com.videshkarmakar.melofy.data.update.AppUpdateScheduler.schedule(this@MELOFYApplication) }
+                .onFailure { com.videshkarmakar.melofy.diagnostics.AppLog.e("MELOFYStartup", "App update scheduling unavailable", it) }
+        }
         // Reconcile public download directory & MediaStore with local database
         // asynchronously on startup so offline playback works immediately.
         applicationScope.launch(Dispatchers.IO) {

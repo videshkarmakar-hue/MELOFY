@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Спочатку під'єднайте акаунт"</string>
     <string name="set_account" formatted="false">"Підключіть обліковий запис Spotify"</string>
     <string name="mod_connect_sub" formatted="false">"Підключення до вашого персонального або користувацького сервера Addon"</string>
-    <string name="profile_connect_with_us" formatted="false">"Зв'яжіться з нами"</string>
     <string name="set_connected" formatted="false">"Підключено"</string>
     <string name="set_connected_sp_dc" formatted="false">"Під’єднано (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Підключення до Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Повносила імпульси для басів починаються."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Повноекранні тексти"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Отримайте кращі рекомендації"</string>
-    <string name="set_community_support_sub" formatted="false">"Отримуйте допомогу в режимі реального часу, повідомляйте про помилки, відкривайте нові релізи та спілкуйтеся безпосередньо з спільнотою розробників."</string>
     <string name="set_haptic_mode" formatted="false">"Тактильний режим"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptics було призупинено коли Bit-Perfect USB DAC обхід є активним"</string>
     <string name="set_hardware" formatted="false">"Обладнання"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Незалежний темп і розтягування тону"</string>
     <string name="set_india" formatted="false">"Індія"</string>
     <string name="player_intensity" formatted="false">"Яскравість"</string>
-    <string name="profile_join_support" formatted="false">"Приєднатися до служби підтримки"</string>
     <string name="set_sync_library_sub" formatted="false">"Тримайте вашу YT музичну бібліотеку синхронізованою з MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm дозволяє лише скробляти через підписані сесії, та єдиний спосіб без браузера має ваш пароль. Воно відправляється один раз, безпосередньо в Last.fm по HTTPS, і ніколи не зберігається."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Художня тактика"</string>
     <string name="haptics_native_filters" formatted="false">"Власне для всієї пісні; DSP для фільтрів"</string>
     <string name="profile_browser_hint" formatted="false">"Немає доступного браузера для відкриття посилання"</string>
-    <string name="profile_no_browser" formatted="false">"Немає доступного браузера чи додатку Telegram"</string>
     <string name="video_no_match_hint" formatted="false">"Не знайдено жодного збігу. Вставте точне посилання на YouTube вище."</string>
     <string name="pl_create_hint" formatted="false">"У списках відтворення поки немає. Створіть свій перший список відтворення нижче."</string>
     <string name="profile_ok_thanks" formatted="false">"Гаразд, дякую"</string>

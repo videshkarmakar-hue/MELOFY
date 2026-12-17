@@ -30,7 +30,6 @@ import com.videshkarmakar.melofy.playback.haptics.MusicHapticsMode
 import com.videshkarmakar.melofy.ui.player.QualityGlyphs
 import androidx.compose.material.icons.rounded.Android
 import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.Computer
 import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
@@ -329,6 +328,8 @@ import com.videshkarmakar.melofy.ui.common.safeDrawingBottomPadding
 import com.videshkarmakar.melofy.ui.common.safeHorizontalContentPadding
 import com.videshkarmakar.melofy.ui.common.adaptiveContentWidth
 import com.videshkarmakar.melofy.ui.theme.ExpressivePillShape
+import com.videshkarmakar.melofy.data.update.AppUpdateUiState
+import com.videshkarmakar.melofy.ui.update.AppUpdateViewModel
 import androidx.compose.material.icons.rounded.BrightnessAuto
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.DarkMode
@@ -485,9 +486,11 @@ fun SettingsScreen(
     onOpenSpotifyLogin: () -> Unit = {},
     onOpenSpotifyTokenImport: () -> Unit = {},
     onOpenJam: () -> Unit = {},
-    onOpenCompanion: () -> Unit = {},
+    onOpenDeveloperCredits: () -> Unit = {},
+    onOpenAppInfo: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel(),
     jamViewModel: MELOFYJamViewModel = hiltViewModel(),
+    appUpdateViewModel: AppUpdateViewModel = hiltViewModel(),
 ) {
     val textContext = LocalContext.current
 
@@ -501,6 +504,26 @@ fun SettingsScreen(
     val matchProgress by viewModel.matchProgress.collectAsStateWithLifecycle()
     val downloadCount by viewModel.downloadCount.collectAsStateWithLifecycle()
     val downloadTotalBytes by viewModel.downloadTotalBytes.collectAsStateWithLifecycle()
+
+    val appUpdateState by appUpdateViewModel.state.collectAsStateWithLifecycle()
+    val appUpdateSubtitle = when (val updateState = appUpdateState) {
+        is AppUpdateUiState.Checking -> stringResource(R.string.app_update_checking_sub)
+        is AppUpdateUiState.UpToDate -> stringResource(
+            R.string.app_update_up_to_date_sub,
+            updateState.versionName,
+        )
+        is AppUpdateUiState.Available -> if (updateState.update.hasDirectApk) {
+            stringResource(R.string.app_update_ready_sub, updateState.update.versionName)
+        } else {
+            stringResource(R.string.app_update_no_apk_sub, updateState.update.versionName)
+        }
+        is AppUpdateUiState.Downloading -> stringResource(
+            R.string.app_update_downloading_sub,
+            (updateState.fraction * 100).toInt(),
+        )
+        is AppUpdateUiState.Failed -> stringResource(R.string.app_update_tap_retry_sub)
+        else -> textContext.getString(R.string.settings_app_update_sub, appVersionName(textContext))
+    }
     val ytConnection by viewModel.ytConnection.collectAsStateWithLifecycle()
     val ytSyncEnabled by viewModel.ytSyncEnabled.collectAsStateWithLifecycle()
     val ytHistorySyncEnabled by viewModel.ytHistorySyncEnabled.collectAsStateWithLifecycle()
@@ -794,20 +817,35 @@ fun SettingsScreen(
                 when (tab) {
                     null, SettingsTab.ROOT -> {
                         item {
+                            DeveloperCreditCard(onClick = onOpenDeveloperCredits)
+                        }
+
+                        item {
+                            AppInfoCard(onClick = onOpenAppInfo)
+                        }
+
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                SectionLabel(textContext.getString(R.string.settings_section_app_update))
+                                SettingsGroup(rowCount = 1) { _, position ->
+                                    SettingsActionCard(
+                                        icon = Icons.Rounded.CloudDownload,
+                                        iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                        iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        title = stringResource(R.string.settings_check_updates),
+                                        subtitle = appUpdateSubtitle,
+                                        onClick = { appUpdateViewModel.onAppUpdateClicked(context) },
+                                        position = position,
+                                    )
+                                }
+                            }
+                        }
+
+                        item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 SectionLabel(textContext.getString(R.string.set_collaboration_and_social))
-                                SettingsGroup(rowCount = 2) { index, position ->
-                                    if (index == 1) {
-                                        SettingsActionCard(
-                                            icon = Icons.Rounded.Computer,
-                                            iconContainer = MaterialTheme.colorScheme.primaryContainer,
-                                            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                            title = stringResource(R.string.companion_title),
-                                            subtitle = stringResource(R.string.companion_settings_subtitle),
-                                            onClick = onOpenCompanion,
-                                            position = position,
-                                        )
-                                    } else SettingsActionCard(
+                                SettingsGroup(rowCount = 1) { _, position ->
+                                    SettingsActionCard(
                                         icon = Icons.Rounded.Group,
                                         iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2539,7 +2577,7 @@ fun SettingsScreen(
                         item {
                             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 SectionLabel(stringResource(R.string.settings_section_imports))
-                                SettingsGroup(rowCount = 3) { index, position ->
+                                SettingsGroup(rowCount = 4) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
                                             icon = Icons.Rounded.QueueMusic,
@@ -2561,7 +2599,7 @@ fun SettingsScreen(
                                             position = position,
                                             isHighlighted = (highlightedSettingId == "library.import_external"),
                                         )
-                                        else -> SettingsActionCard(
+                                        2 -> SettingsActionCard(
                                             icon = Icons.Rounded.FileDownload,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
@@ -2575,6 +2613,16 @@ fun SettingsScreen(
                                             position = position,
                                             isHighlighted = (highlightedSettingId == "library.import_file"),
                                             progress = matchProgress,
+                                        )
+                                        else -> SettingsActionCard(
+                                            icon = Icons.Rounded.Download,
+                                            iconContainer = MaterialTheme.colorScheme.primaryContainer,
+                                            iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            title = stringResource(R.string.set_app_update),
+                                            subtitle = appUpdateSubtitle,
+                                            onClick = { appUpdateViewModel.onAppUpdateClicked(context) },
+                                            position = position,
+                                            isHighlighted = (highlightedSettingId == "library.app_update"),
                                         )
                                     }
                                 }

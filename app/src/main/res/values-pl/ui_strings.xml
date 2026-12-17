@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Najpierw połącz konto"</string>
     <string name="set_account" formatted="false">"Połącz konto Spotify"</string>
     <string name="mod_connect_sub" formatted="false">"Połącz z osobistym lub własnym adresem URL serwera dodatku"</string>
-    <string name="profile_connect_with_us" formatted="false">"Połącz się z nami"</string>
     <string name="set_connected" formatted="false">"Połączono"</string>
     <string name="set_connected_sp_dc" formatted="false">"Połączono (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Łączenie z Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Impulsy o pełnej mocy dla spadków basu."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Pełnoekranowy tekst utworu"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Uzyskaj lepsze rekomendacje"</string>
-    <string name="set_community_support_sub" formatted="false">"Uzyskaj pomoc w czasie rzeczywistym, zgłaszanie błędów, odkrywanie nowych wydań i połącz się bezpośrednio ze społecznością deweloperską."</string>
     <string name="set_haptic_mode" formatted="false">"Tryb haptyczny"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptyka wstrzymana, gdy aktywne jest obejście USB DAC"</string>
     <string name="set_hardware" formatted="false">"Sprzęt"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Niezależne tempo i rozciąganie wysokości dźwięku"</string>
     <string name="set_india" formatted="false">"Indie"</string>
     <string name="player_intensity" formatted="false">"Intensywność"</string>
-    <string name="profile_join_support" formatted="false">"Dołącz do wsparcia"</string>
     <string name="set_sync_library_sub" formatted="false">"Utrzymuj swoją bibliotekę YT music z MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm zezwala na scrobbling wyłącznie przez zarejestrowaną sesję, a jedynym sposobem na jej uzyskanie bez przeglądarki jest podanie hasła. Jest ono wysyłane jednorazowo, bezpośrednio do Last.fm przez HTTPS, i nigdy nie jest zapisywane."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Haptyki muzyczne"</string>
     <string name="haptics_native_filters" formatted="false">"Natywne dla całej piosenki; DSP dla filtrów"</string>
     <string name="profile_browser_hint" formatted="false">"Brak dostępnej przeglądarki do otwarcia linku"</string>
-    <string name="profile_no_browser" formatted="false">"Brak dostępnej przeglądarki lub aplikacji Telegram"</string>
     <string name="video_no_match_hint" formatted="false">"Nie znaleziono prawdopodobnie dopasowań. Wklej dokładny link YouTube powyżej."</string>
     <string name="pl_create_hint" formatted="false">"Brak list odtwarzania. Utwórz swoją pierwszą listę odtwarzania poniżej."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, dziękuję"</string>

@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Forbind først en konto"</string>
     <string name="set_account" formatted="false">"Forbind Spotify Konto"</string>
     <string name="mod_connect_sub" formatted="false">"Opret forbindelse til din personlige eller brugerdefinerede Addon server URL"</string>
-    <string name="profile_connect_with_us" formatted="false">"Forbind med os"</string>
     <string name="set_connected" formatted="false">"Forbundet"</string>
     <string name="set_connected_sp_dc" formatted="false">"Forbundet (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Forbinder til Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Fuld-styrke pulser til bas dråber."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Fuldskærm sangtekster"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Få bedre anbefalinger"</string>
-    <string name="set_community_support_sub" formatted="false">"Få hjælp i realtid, rapportfejl, find nye udgivelser, og forbind dig direkte med udviklerfællesskabet."</string>
     <string name="set_haptic_mode" formatted="false">"Haptisk Tilstand"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptics suspenderet, mens Bit-Perfect USB DAC bypass er aktiv"</string>
     <string name="set_hardware" formatted="false">"Hardware"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Uafhængig tempo og pitch stretch"</string>
     <string name="set_india" formatted="false">"Indien"</string>
     <string name="player_intensity" formatted="false">"Intensitet"</string>
-    <string name="profile_join_support" formatted="false">"Deltag I Support"</string>
     <string name="set_sync_library_sub" formatted="false">"Hold dit YT Musik bibliotek synkroniseret med MELOFY"</string>
     <string name="player_kick_cue_value_ms">"VIK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm tillader kun scrobbling gennem en underskrevet session, og den eneste måde at få en uden en browser er med din adgangskode. Det er sendt én gang, direkte til Last.fm over HTTPS, og aldrig gemt."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Musik Haptik"</string>
     <string name="haptics_native_filters" formatted="false">"Indfødt for hele sang; DSP for filtre"</string>
     <string name="profile_browser_hint" formatted="false">"Ingen browser tilgængelig til at åbne link"</string>
-    <string name="profile_no_browser" formatted="false">"Ingen browser eller Telegram app tilgængelig"</string>
     <string name="video_no_match_hint" formatted="false">"Ingen sandsynlige matches fundet. Indsæt det nøjagtige YouTube-link ovenfor."</string>
     <string name="pl_create_hint" formatted="false">"Ingen afspilningslister endnu. Opret din første afspilningsliste nedenfor."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, tak"</string>

@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"প্রথমে একটি অ্যাকাউন্ট সংযুক্ত করুন"</string>
     <string name="set_account" formatted="false">"Spotify অ্যাকাউন্ট সংযুক্ত করুন"</string>
     <string name="mod_connect_sub" formatted="false">"আপনার ব্যক্তিগত বা কাস্টম অ্যাডঅন সার্ভার URL-এর সাথে সংযুক্ত হন"</string>
-    <string name="profile_connect_with_us" formatted="false">"আমাদের সাথে যুক্ত হোন"</string>
     <string name="set_connected" formatted="false">"সংযুক্ত"</string>
     <string name="set_connected_sp_dc" formatted="false">"সংযুক্ত (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Last.fm-এর সাথে সংযুক্ত হচ্ছে..."</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"বেস ড্রপের জন্য পূর্ণ-শক্তির পালস।"</string>
     <string name="player_fullscreen_lyrics" formatted="false">"ফুলস্ক্রিন লিরিক্স"</string>
     <string name="profile_get_better_recommendations" formatted="false">"আরও ভালো সাজেশন পান"</string>
-    <string name="set_community_support_sub" formatted="false">"রিয়েল-টাইম সহায়তা পান, বাগ রিপোর্ট করুন, নতুন রিলিজ সম্পর্কে জানুন এবং সরাসরি ডেভেলপার কমিউনিটির সাথে যুক্ত হন।"</string>
     <string name="set_haptic_mode" formatted="false">"হ্যাপটিক মোড"</string>
     <string name="haptics_usb_paused" formatted="false">"বিট-পারফেক্ট USB DAC বাইপাস চালু থাকাকালীন হ্যাপটিক্স সাময়িকভাবে বন্ধ আছে"</string>
     <string name="set_hardware" formatted="false">"হার্ডওয়্যার"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"স্বতন্ত্র টেম্পো এবং পিচ স্ট্রেচ"</string>
     <string name="set_india" formatted="false">"ভারত"</string>
     <string name="player_intensity" formatted="false">"তীব্রতা"</string>
-    <string name="profile_join_support" formatted="false">"সাপোর্টে যোগ দিন"</string>
     <string name="set_sync_library_sub" formatted="false">"আপনার YT Music লাইব্রেরি MELOFY-এর সাথে সিঙ্ক রাখুন"</string>
     <string name="player_kick_cue_value_ms">"কিক কিউ +%1$s মিলিসেকেন্ড"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm শুধুমাত্র সাইন-ইন করা সেশনের মাধ্যমে স্ক্রবলিং অনুমোদন করে, এবং ব্রাউজার ছাড়া এটি পাওয়ার একমাত্র উপায় হলো আপনার পাসওয়ার্ড ব্যবহার করা। এটি HTTPS-এর মাধ্যমে সরাসরি Last.fm-এ একবারই পাঠানো হয় এবং কোথাও সংরক্ষণ করা হয় না।"</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"মিউজিক হ্যাপটিক্স"</string>
     <string name="haptics_native_filters" formatted="false">"সম্পূর্ণ গানের জন্য নেটিভ; ফিল্টারের জন্য DSP"</string>
     <string name="profile_browser_hint" formatted="false">"লিংক খোলার জন্য কোনো ব্রাউজার পাওয়া যায়নি"</string>
-    <string name="profile_no_browser" formatted="false">"কোনো ব্রাউজার বা Telegram অ্যাপ পাওয়া যায়নি"</string>
     <string name="video_no_match_hint" formatted="false">"কোনো সম্ভাব্য মিল খুঁজে পাওয়া যায়নি। উপরে সঠিক YouTube লিংকটি পেস্ট করুন।"</string>
     <string name="pl_create_hint" formatted="false">"এখনো কোনো প্লেলিস্ট নেই। নিচে আপনার প্রথম প্লেলিস্ট তৈরি করুন।"</string>
     <string name="profile_ok_thanks" formatted="false">"ঠিক আছে, ধন্যবাদ"</string>

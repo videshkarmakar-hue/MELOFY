@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Avval hisobni ulang"</string>
     <string name="set_account" formatted="false">"Spotify hisobini ulang"</string>
     <string name="mod_connect_sub" formatted="false">"Shaxsiy yoki maxsus Addon server URL manziliga ulaning"</string>
-    <string name="profile_connect_with_us" formatted="false">"Biz bilan bog'laning"</string>
     <string name="set_connected" formatted="false">"Ulangan"</string>
     <string name="set_connected_sp_dc" formatted="false">"Ulangan (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Last.fm ga ulanmoqda…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Bass tomchilari uchun to'liq quvvatli impulslar."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"To'liq ekran qo'shiq matni"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Yaxshiroq tavsiyalar oling"</string>
-    <string name="set_community_support_sub" formatted="false">"Haqiqiy vaqtda yordam oling, xatolar haqida xabar bering, yangi nashrlarni toping va ishlab chiquvchilar hamjamiyatiga bevosita bog'laning."</string>
     <string name="set_haptic_mode" formatted="false">"Haptik rejim"</string>
     <string name="haptics_usb_paused" formatted="false">"Bit-Perfect USB DAC bypass faolligida teginishlar toʻxtatildi"</string>
     <string name="set_hardware" formatted="false">"Uskuna"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Mustaqil temp va pitch cho'zilishi"</string>
     <string name="set_india" formatted="false">"Hindiston"</string>
     <string name="player_intensity" formatted="false">"Intensivlik"</string>
-    <string name="profile_join_support" formatted="false">"Qo'llab-quvvatlash xizmatiga qo'shiling"</string>
     <string name="set_sync_library_sub" formatted="false">"YT Music kutubxonangizni MELOFY bilan sinxronlashtiring"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm faqat imzolangan seans orqali scrobbing imkonini beradi va brauzersiz olishning yagona yo'li - parolingiz bilan. U HTTPS orqali to‘g‘ridan-to‘g‘ri Last.fmga bir marta yuboriladi va hech qachon saqlanmaydi."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Musiqa Haptika"</string>
     <string name="haptics_native_filters" formatted="false">"Butun qo'shiq uchun mahalliy; Filtrlar uchun DSP"</string>
     <string name="profile_browser_hint" formatted="false">"Havolani ochish uchun brauzer mavjud emas"</string>
-    <string name="profile_no_browser" formatted="false">"Brauzer yoki Telegram ilovasi mavjud emas"</string>
     <string name="video_no_match_hint" formatted="false">"Hech qanday moslik topilmadi. Yuqoridagi aniq YouTube havolasini joylashtiring."</string>
     <string name="pl_create_hint" formatted="false">"Hali hech qanday pleylist yoʻq. Quyida birinchi pleylistingizni yarating."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, rahmat"</string>

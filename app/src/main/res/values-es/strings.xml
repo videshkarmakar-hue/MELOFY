@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Más de nosotros</string>
     <string name="settings_diagnostics">Exportar diagnóstico</string>
     <string name="settings_diagnostics_sub">Comparte registros para solucionar problemas</string>
-    <string name="settings_source_code">Código fuente</string>
     <string name="settings_desktop_app">Descargar la app de escritorio</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Cancelar</string>

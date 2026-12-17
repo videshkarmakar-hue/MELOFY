@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Mai multe de la noi</string>
     <string name="settings_diagnostics">Diagnosticare export</string>
     <string name="settings_diagnostics_sub">Distribuie jurnalele pentru depanare</string>
-    <string name="settings_source_code">Cod sursă</string>
     <string name="settings_desktop_app">Descarcă aplicația pentru desktop</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Anulează</string>

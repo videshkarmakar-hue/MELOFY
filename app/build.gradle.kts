@@ -628,6 +628,30 @@ tasks.matching {
     dependsOn(prepareNativeBridge)
 }
 
+
+
+
+
+
+// Git sync task (Gradle Kotlin DSL)
+// Usage: ./gradlew gitSync
+// Git sync task - provides GitHub sync guidance
+// Usage: ./gradlew gitSync
+// For full git add/commit/push, run from project root via shell script or GitHub Actions
+val gitSync = tasks.register("gitSync") {
+    group = "others"
+    description = "Git sync task for MELOFY. Run ./gradlew gitSync for guidance, or use GitHub Actions for automated sync."
+}
+// Ensure shell script is executable (run once via Gradle)
+tasks.register("gitSyncSetup", DefaultTask::class) {
+    doLast {
+        val script = file("app/git-sync.sh")
+        script.setExecutable(true)
+    }
+}
+
+
+
 // Sentry: with SENTRY_AUTH_TOKEN (CI secret) each release build uploads its R8 mapping,
 // source context and native symbols so crashes read as real code. Without it nothing uploads.
 sentry {

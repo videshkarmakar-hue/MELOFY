@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">موارد بیشتر از ما</string>
     <string name="settings_diagnostics">خروجی گرفتن از اطلاعات عیب‌یابی</string>
     <string name="settings_diagnostics_sub">اشتراک‌گذاری گزارش‌ها برای رفع مشکل</string>
-    <string name="settings_source_code">کد منبع</string>
     <string name="settings_desktop_app">دانلود برنامه دسکتاپ</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">لغو</string>

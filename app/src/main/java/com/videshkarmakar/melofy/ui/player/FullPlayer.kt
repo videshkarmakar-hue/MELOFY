@@ -316,8 +316,6 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import com.videshkarmakar.melofy.ui.common.ExpressiveInlineLoadingIndicator
 import com.videshkarmakar.melofy.ui.common.ExpressiveMotion
-import com.videshkarmakar.melofy.ui.support.LocalSupportPrompt
-import com.videshkarmakar.melofy.ui.support.SupportPromptArtwork
 import com.videshkarmakar.melofy.ui.common.PlaylistCover
 import com.videshkarmakar.melofy.ui.common.TrackContextMenuSheet
 import com.videshkarmakar.melofy.ui.common.TrackMenuCapabilities
@@ -415,12 +413,6 @@ internal fun FullPlayer(
     val textContext = LocalContext.current
 
     val track = state.current ?: return
-    val supportArtworkVisible = LocalSupportPrompt.current?.artworkVisible == true
-    val supportArtworkAlpha by animateFloatAsState(
-        targetValue = if (supportArtworkVisible) 0f else 1f,
-        animationSpec = ExpressiveMotion.effectsDefault(),
-        label = "supportArtworkAlpha",
-    )
     val haptics = LocalHapticFeedback.current
     val windowActive = rememberPlayerWindowActive()
     var likeAnimationTrigger by remember(lyricsTrackKey(track)) { mutableIntStateOf(0) }
@@ -803,7 +795,6 @@ internal fun FullPlayer(
 
     if (videoFullscreenActive) {
         BackHandler { isVideoFullscreen = false }
-        SupportPromptArtwork(Modifier.fillMaxSize(), accent = ambientColor) {
         FullscreenLandscapeVideoStage(
             track = track,
             musicPlayer = player,
@@ -815,7 +806,6 @@ internal fun FullPlayer(
             },
             modifier = Modifier.fillMaxSize(),
         )
-        }
         return
     }
     val isControlsTranslucent = fullGlass || !hasTonalControls || mediaBackgroundVisible
@@ -905,7 +895,7 @@ internal fun FullPlayer(
                 )
             }
             val heroAlpha by animateFloatAsState(
-                targetValue = if (currentTab == FullPlayerTab.NOW_PLAYING && !supportArtworkVisible) 1f else 0f,
+                targetValue = if (currentTab == FullPlayerTab.NOW_PLAYING) 1f else 0f,
                 animationSpec = tween(280, easing = FastOutSlowInEasing),
                 label = "heroAlpha",
             )
@@ -1732,10 +1722,6 @@ internal fun FullPlayer(
                                         label = "videoBias",
                                     )
 
-                                    SupportPromptArtwork(
-                                        modifier = Modifier.fillMaxWidth().weight(1f),
-                                        accent = ambientColor,
-                                    ) {
                                     BoxWithConstraints(
                                         modifier = Modifier
                                             .fillMaxSize()
@@ -2095,7 +2081,6 @@ internal fun FullPlayer(
                                             }
                                         }
                                     }
-                                    }
                                     val showMiniLyricsSlot = nowPlayingMiniLyricsEnabled && !playerLyricsActive
                                     Spacer(Modifier.height(if (showMiniLyricsSlot) 4.dp else 8.dp))
                                     Column(
@@ -2354,7 +2339,7 @@ internal fun FullPlayer(
                     onEnterPortraitFullscreen = { videoFullBleedOverride = false },
                     fullBleed = true,
                     modifier = Modifier.fillMaxSize(),
-                    artworkAlpha = supportArtworkAlpha,
+                    artworkAlpha = 1f,
                     overlay = playerContent,
                 )
             } else {

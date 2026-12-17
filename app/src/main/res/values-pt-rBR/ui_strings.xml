@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Conecte uma conta primeiro"</string>
     <string name="set_account" formatted="false">"Conectar conta do Spotify"</string>
     <string name="mod_connect_sub" formatted="false">"Conecte a URL do seu servidor pessoal ou personalizado do Addon"</string>
-    <string name="profile_connect_with_us" formatted="false">"Conecte-se conosco"</string>
     <string name="set_connected" formatted="false">"Conectado"</string>
     <string name="set_connected_sp_dc" formatted="false">"Conectado (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Conectando ao Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Pulsos de força total para queda de baixo,"</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Letras em tela cheia"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Obter melhores recomendações"</string>
-    <string name="set_community_support_sub" formatted="false">"Obtenha assistência em tempo real, relate bugs, descubra novos lançamentos e conecte-se diretamente com a comunidade de desenvolvedores."</string>
     <string name="set_haptic_mode" formatted="false">"Modo tátil"</string>
     <string name="haptics_usb_paused" formatted="false">"Hápticos suspensos enquanto o bypass USB Bit-Perfect DAC está ativo"</string>
     <string name="set_hardware" formatted="false">"Hardware"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Tempo e pergaminho independentes"</string>
     <string name="set_india" formatted="false">"Índia"</string>
     <string name="player_intensity" formatted="false">"Intensidade"</string>
-    <string name="profile_join_support" formatted="false">"Junte-se a Suporte"</string>
     <string name="set_sync_library_sub" formatted="false">"Mantenha sua biblioteca de Música YT em sincronia com a MELOFY"</string>
     <string name="player_kick_cue_value_ms">"EXPULSAR%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm só permite scrobbling através de uma sessão assinada, e a única maneira de obter um sem um navegador é com sua senha. É enviado uma vez, diretamente para Last.fm sobre HTTPS, e nunca armazenado."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Hápticos de música"</string>
     <string name="haptics_native_filters" formatted="false">"Nativo para toda música; DSP para filtros"</string>
     <string name="profile_browser_hint" formatted="false">"Nenhum navegador disponível para abrir o link"</string>
-    <string name="profile_no_browser" formatted="false">"Nenhum navegador ou aplicativo do Telegram disponível"</string>
     <string name="video_no_match_hint" formatted="false">"Provavelmente nenhuma correspondência foi encontrada. Cole o link exato do YouTube acima."</string>
     <string name="pl_create_hint" formatted="false">"Ainda não há playlists. Crie sua primeira playlist abaixo."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, obrigado"</string>

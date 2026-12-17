@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Connect an account first"</string>
     <string name="set_account" formatted="false">"Connect Spotify Account"</string>
     <string name="mod_connect_sub" formatted="false">"Connect to your personal or custom Addon server URL"</string>
-    <string name="profile_connect_with_us" formatted="false">"Connect with us"</string>
     <string name="set_connected" formatted="false">"Connected"</string>
     <string name="set_connected_sp_dc" formatted="false">"Connected (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Connecting to Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Full-strength pulses for bass drops."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Fullscreen lyrics"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Get better recommendations"</string>
-    <string name="set_community_support_sub" formatted="false">"Get real-time assistance, report bugs, discover new releases, and connect directly with the developer community."</string>
     <string name="set_haptic_mode" formatted="false">"Haptic Mode"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptics suspended while Bit-Perfect USB DAC bypass is active"</string>
     <string name="set_hardware" formatted="false">"Hardware"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Independent tempo and pitch stretch"</string>
     <string name="set_india" formatted="false">"India"</string>
     <string name="player_intensity" formatted="false">"Intensity"</string>
-    <string name="profile_join_support" formatted="false">"Join Support"</string>
     <string name="set_sync_library_sub" formatted="false">"Keep your YT Music library in sync with MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm only allows scrobbling through a signed session, and the only way to get one without a browser is with your password. It\'s sent once, directly to Last.fm over HTTPS, and never stored."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Music Haptics"</string>
     <string name="haptics_native_filters" formatted="false">"Native for whole song; DSP for filters"</string>
     <string name="profile_browser_hint" formatted="false">"No browser available to open link"</string>
-    <string name="profile_no_browser" formatted="false">"No browser or Telegram app available"</string>
     <string name="video_no_match_hint" formatted="false">"No likely matches found. Paste the exact YouTube link above."</string>
     <string name="pl_create_hint" formatted="false">"No playlists yet. Create your first playlist below."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, thanks"</string>

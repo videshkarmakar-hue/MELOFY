@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"ابتدا یک حساب کاربری وصل کنید"</string>
     <string name="set_account" formatted="false">"حساب Spotify را وصل کنید"</string>
     <string name="mod_connect_sub" formatted="false">"به URL سرور افزونه شخصی یا سفارشی خود متصل شوید"</string>
-    <string name="profile_connect_with_us" formatted="false">"با ما ارتباط برقرار کنید"</string>
     <string name="set_connected" formatted="false">"متصل شد"</string>
     <string name="set_connected_sp_dc" formatted="false">"متصل (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"در حال اتصال به Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"پالس های با قدرت کامل برای افت باس."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"متن ترانه تمام صفحه"</string>
     <string name="profile_get_better_recommendations" formatted="false">"توصیه های بهتری دریافت کنید"</string>
-    <string name="set_community_support_sub" formatted="false">"کمک هم‌زمان دریافت کنید، اشکالات را گزارش کنید، نسخه‌های جدید را کشف کنید و مستقیماً با جامعه توسعه‌دهندگان ارتباط برقرار کنید."</string>
     <string name="set_haptic_mode" formatted="false">"حالت لمسی"</string>
     <string name="haptics_usb_paused" formatted="false">"وقتی بای پس Bit-Perfect USB DAC فعال است، هاپتیک به حالت تعلیق درآمد"</string>
     <string name="set_hardware" formatted="false">"سخت افزار"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"تمپو و کشش زمین مستقل"</string>
     <string name="set_india" formatted="false">"هندوستان"</string>
     <string name="player_intensity" formatted="false">"شدت"</string>
-    <string name="profile_join_support" formatted="false">"به پشتیبانی بپیوندید"</string>
     <string name="set_sync_library_sub" formatted="false">"کتابخانه YT Music خود را با MELOFY همگام نگه دارید"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm فقط اجازه می دهد تا از طریق یک جلسه امضا شده اسکروب کنید، و تنها راه برای دریافت آن بدون مرورگر، رمز عبور است. یک بار، مستقیماً از طریق HTTPS به Last.fm ارسال می‌شود و هرگز ذخیره نمی‌شود."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"موسیقی هپتیک"</string>
     <string name="haptics_native_filters" formatted="false">"بومی برای کل آهنگ. DSP برای فیلترها"</string>
     <string name="profile_browser_hint" formatted="false">"هیچ مرورگری برای باز کردن پیوند موجود نیست"</string>
-    <string name="profile_no_browser" formatted="false">"مرورگر یا برنامه تلگرام موجود نیست"</string>
     <string name="video_no_match_hint" formatted="false">"هیچ منطبق احتمالی یافت نشد. لینک دقیق یوتیوب را در بالا قرار دهید."</string>
     <string name="pl_create_hint" formatted="false">"هنوز لیست پخشی وجود ندارد. اولین لیست پخش خود را در زیر ایجاد کنید."</string>
     <string name="profile_ok_thanks" formatted="false">"باشه، ممنون"</string>

@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Lainnya dari kami</string>
     <string name="settings_diagnostics">Ekspor diagnostik</string>
     <string name="settings_diagnostics_sub">Bagikan log untuk pemecahan masalah</string>
-    <string name="settings_source_code">Kode sumber</string>
     <string name="settings_desktop_app">Unduh Aplikasi Desktop</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Batal</string>

@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Περισσότερα Από Εμάς</string>
     <string name="settings_diagnostics">Εξαγωγή διαγνωστικών</string>
     <string name="settings_diagnostics_sub">Κοινή χρήση αρχείων καταγραφής για την αντιμετώπιση προβλημάτων</string>
-    <string name="settings_source_code">Πηγαίος Κωδικός</string>
     <string name="settings_desktop_app">Λήψη Εφαρμογής Επιφάνειας Εργασίας</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Ακύρωση</string>

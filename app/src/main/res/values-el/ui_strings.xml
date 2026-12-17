@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Συνδέστε πρώτα έναν λογαριασμό"</string>
     <string name="set_account" formatted="false">"Σύνδεση Λογαριασμού Spotify"</string>
     <string name="mod_connect_sub" formatted="false">"Συνδεθείτε με την προσωπική ή προσαρμοσμένη διεύθυνση URL του Addon server σας"</string>
-    <string name="profile_connect_with_us" formatted="false">"Συνδεθείτε μαζί μας"</string>
     <string name="set_connected" formatted="false">"Συνδεδεμένο"</string>
     <string name="set_connected_sp_dc" formatted="false">"Συνδεδεμένο (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Σύνδεση στο Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Πλήρης αντοχή παλμούς για μπάσο σταγόνες."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Στίχοι πλήρους οθόνης"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Βελτιωμένες συστάσεις"</string>
-    <string name="set_community_support_sub" formatted="false">"Αποκτήστε βοήθεια σε πραγματικό χρόνο, αναφέρετε σφάλματα, ανακαλύψτε νέες κυκλοφορίες και συνδεθείτε απευθείας με την κοινότητα των προγραμματιστών."</string>
     <string name="set_haptic_mode" formatted="false">"Απτική Λειτουργία"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptics αναστέλλεται ενώ η παράκαμψη Bit-Perfect USB DAC είναι ενεργή"</string>
     <string name="set_hardware" formatted="false">"Υλικό"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Ανεξάρτητος ρυθμός και τέντωμα βήματος"</string>
     <string name="set_india" formatted="false">"Ινδία"</string>
     <string name="player_intensity" formatted="false">"Ένταση"</string>
-    <string name="profile_join_support" formatted="false">"Υποστήριξη Συμμετοχής"</string>
     <string name="set_sync_library_sub" formatted="false">"Κρατήστε τη βιβλιοθήκη YT Music συγχρονισμένη με το MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Το Last.fm επιτρέπει μόνο scrobbling μέσω υπογεγραμμένης συνεδρίας και ο μόνος τρόπος για να αποκτήσετε ένα χωρίς πρόγραμμα περιήγησης είναι με τον κωδικό πρόσβασής σας. Αποστέλλεται μία φορά, απευθείας στο Last.fm μέσω HTTPS, και δεν αποθηκεύτηκε ποτέ."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Απτική Μουσική"</string>
     <string name="haptics_native_filters" formatted="false">"Εγγενής για ολόκληρο το τραγούδι; DSP για φίλτρα"</string>
     <string name="profile_browser_hint" formatted="false">"Δεν υπάρχει διαθέσιμο πρόγραμμα περιήγησης για άνοιγμα συνδέσμου"</string>
-    <string name="profile_no_browser" formatted="false">"Δεν υπάρχει διαθέσιμη εφαρμογή προγράμματος περιήγησης ή Telegram"</string>
     <string name="video_no_match_hint" formatted="false">"Δεν βρέθηκαν πιθανά αποτελέσματα. Επικολλήστε τον ακριβή σύνδεσμο YouTube παραπάνω."</string>
     <string name="pl_create_hint" formatted="false">"Δεν υπάρχουν λίστες αναπαραγωγής ακόμα. Δημιουργήστε την πρώτη σας λίστα παρακάτω."</string>
     <string name="profile_ok_thanks" formatted="false">"Εντάξει, ευχαριστώ"</string>

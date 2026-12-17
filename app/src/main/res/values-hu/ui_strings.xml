@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Először csatlakoztasson egy fiókot"</string>
     <string name="set_account" formatted="false">"Csatlakoztassa az Spotify fiókot"</string>
     <string name="mod_connect_sub" formatted="false">"Csatlakozzon személyes vagy egyéni Addon-kiszolgáló URL-címéhez"</string>
-    <string name="profile_connect_with_us" formatted="false">"Kapcsolatba lép velünk"</string>
     <string name="set_connected" formatted="false">"Csatlakozva"</string>
     <string name="set_connected_sp_dc" formatted="false">"Csatlakoztatva (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Csatlakozás az Last.fm-hez…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Teljes erősségű impulzusok a basszuscseppekhez."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Teljes képernyős dalszöveg"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Szerezzen jobb ajánlásokat"</string>
-    <string name="set_community_support_sub" formatted="false">"Szerezzen valós idejű segítséget, jelentse a hibákat, fedezze fel az új kiadásokat, és lépjen kapcsolatba közvetlenül a fejlesztői közösséggel."</string>
     <string name="set_haptic_mode" formatted="false">"Haptikus mód"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptics felfüggesztve, amíg a Bit-Perfect USB DAC bypass aktív"</string>
     <string name="set_hardware" formatted="false">"Hardver"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Független tempó és hangmagasság nyújtás"</string>
     <string name="set_india" formatted="false">"India"</string>
     <string name="player_intensity" formatted="false">"Intenzitás"</string>
-    <string name="profile_join_support" formatted="false">"Csatlakozzon a támogatáshoz"</string>
     <string name="set_sync_library_sub" formatted="false">"Tartsa szinkronban YT Music könyvtárát az MELOFY-szel"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Az Last.fm csak aláírt munkameneten való scrollozást tesz lehetővé, és az egyetlen módja annak, hogy böngésző nélkül szerezzen be egyet, a jelszó megadása. Egyszer küldi el, közvetlenül az Last.fm címre HTTPS-en keresztül, és soha nem tárolja."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Zenei Haptics"</string>
     <string name="haptics_native_filters" formatted="false">"Natív az egész dalhoz; DSP szűrőkhöz"</string>
     <string name="profile_browser_hint" formatted="false">"Nincs elérhető böngésző a link megnyitásához"</string>
-    <string name="profile_no_browser" formatted="false">"Nem érhető el böngésző vagy Telegram alkalmazás"</string>
     <string name="video_no_match_hint" formatted="false">"Nem található valószínű egyezés. Illessze be a fenti YouTube linket."</string>
     <string name="pl_create_hint" formatted="false">"Még nincsenek lejátszási listák. Hozd létre az első lejátszási listádat alább."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, köszönöm"</string>

@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"תחילה חבר חשבון"</string>
     <string name="set_account" formatted="false">"חבר חשבון Spotify"</string>
     <string name="mod_connect_sub" formatted="false">"התחבר לכתובת ה-URL האישית או המותאמת אישית של שרת Addon שלך"</string>
-    <string name="profile_connect_with_us" formatted="false">"התחבר אלינו"</string>
     <string name="set_connected" formatted="false">"מחובר"</string>
     <string name="set_connected_sp_dc" formatted="false">"מחובר (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"מתחבר ל-Last.fm..."</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"פולסים בעוצמה מלאה עבור טיפות בס."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"מילים במסך מלא"</string>
     <string name="profile_get_better_recommendations" formatted="false">"קבל המלצות טובות יותר"</string>
-    <string name="set_community_support_sub" formatted="false">"קבל סיוע בזמן אמת, דווח על באגים, גלה מהדורות חדשות והתחבר ישירות לקהילת המפתחים."</string>
     <string name="set_haptic_mode" formatted="false">"מצב הפטי"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptics מושעה בזמן מעקף Bit-Perfect USB DAC פעיל"</string>
     <string name="set_hardware" formatted="false">"חומרה"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"קצב ומתיחת גובה עצמאיים"</string>
     <string name="set_india" formatted="false">"הודו"</string>
     <string name="player_intensity" formatted="false">"אינטנסיביות"</string>
-    <string name="profile_join_support" formatted="false">"הצטרף לתמיכה"</string>
     <string name="set_sync_library_sub" formatted="false">"שמור את ספריית YT Music שלך מסונכרנת עם MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm מאפשר רק סרבול דרך סשן חתום, והדרך היחידה להשיג אחד ללא דפדפן היא באמצעות הסיסמה שלך. הוא נשלח פעם אחת, ישירות אל Last.fm באמצעות HTTPS, ולעולם לא מאוחסן."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"מוזיקה הפטיקה"</string>
     <string name="haptics_native_filters" formatted="false">"מקורי לשיר שלם; DSP למסננים"</string>
     <string name="profile_browser_hint" formatted="false">"אין דפדפן זמין לפתיחת קישור"</string>
-    <string name="profile_no_browser" formatted="false">"אין דפדפן או אפליקציית טלגרם זמינה"</string>
     <string name="video_no_match_hint" formatted="false">"לא נמצאו התאמות סבירות. הדבק את הקישור המדויק ליוטיוב למעלה."</string>
     <string name="pl_create_hint" formatted="false">"אין עדיין רשימות השמעה. צור את רשימת ההשמעה הראשונה שלך למטה."</string>
     <string name="profile_ok_thanks" formatted="false">"בסדר, תודה"</string>

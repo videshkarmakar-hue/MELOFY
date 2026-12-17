@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">हमारी ओर से और</string>
     <string name="settings_diagnostics">डायग्नोस्टिक्स निर्यात करें</string>
     <string name="settings_diagnostics_sub">समस्या-निवारण हेतु लॉग साझा करें</string>
-    <string name="settings_source_code">स्रोत कोड</string>
     <string name="settings_desktop_app">डेस्कटॉप ऐप डाउनलोड करें</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">रद्द करें</string>

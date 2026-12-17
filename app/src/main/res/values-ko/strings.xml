@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">개발자의 다른 앱</string>
     <string name="settings_diagnostics">진단 내보내기</string>
     <string name="settings_diagnostics_sub">문제 해결을 위해 로그 공유</string>
-    <string name="settings_source_code">소스 코드</string>
     <string name="settings_desktop_app">데스크톱 앱 다운로드</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">취소</string>

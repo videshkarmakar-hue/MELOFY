@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Nejprve propojte účet"</string>
     <string name="set_account" formatted="false">"Připojit Spotify účet"</string>
     <string name="mod_connect_sub" formatted="false">"Připojte se k vašemu osobnímu nebo vlastnímu serveru"</string>
-    <string name="profile_connect_with_us" formatted="false">"Spojte se s námi"</string>
     <string name="set_connected" formatted="false">"Připojeno"</string>
     <string name="set_connected_sp_dc" formatted="false">"Připojeno (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Připojování k Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Plná pevnost pulsů pro kapky basů."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Texty na celou obrazovku"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Získejte lepší doporučení"</string>
-    <string name="set_community_support_sub" formatted="false">"Získejte pomoc v reálném čase, nahlašujte chyby, objevte nové verze a spojte se přímo s vývojářskou komunitou."</string>
     <string name="set_haptic_mode" formatted="false">"Hmatový režim"</string>
     <string name="haptics_usb_paused" formatted="false">"Hapticy pozastaveny, zatímco je aktivní bit-perfektní USB DAC"</string>
     <string name="set_hardware" formatted="false">"Hardware"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Nezávislé tempo a odstupňování"</string>
     <string name="set_india" formatted="false">"Jižní Afrika"</string>
     <string name="player_intensity" formatted="false">"Intenzita"</string>
-    <string name="profile_join_support" formatted="false">"Připojit se k podpoře"</string>
     <string name="set_sync_library_sub" formatted="false">"Udržujte svou YT Music v synchronizaci s MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm umožňuje pouze scrobbling přes podepsanou relaci a jediným způsobem, jak se dostat bez prohlížeče, je vaše heslo. Je odesláno jednou, přímo na Last.fm přes HTTPS a nikdy neuloženo."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Hudební hmaty"</string>
     <string name="haptics_native_filters" formatted="false">"Nativní pro celou píseň; DSP pro filtry"</string>
     <string name="profile_browser_hint" formatted="false">"Žádný prohlížeč není k dispozici k otevření odkazu"</string>
-    <string name="profile_no_browser" formatted="false">"Není k dispozici žádný prohlížeč nebo aplikace Telegram"</string>
     <string name="video_no_match_hint" formatted="false">"Nebyly nalezeny žádné pravděpodobné shody. Vložte přesný odkaz na YouTube výše."</string>
     <string name="pl_create_hint" formatted="false">"Žádné seznamy skladeb. Vytvořte svůj první seznam skladeb níže."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, děkujeme"</string>

@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Więcej od nas</string>
     <string name="settings_diagnostics">Eksportuj diagnostykę</string>
     <string name="settings_diagnostics_sub">Udostępnij dzienniki do rozwiązywania problemów</string>
-    <string name="settings_source_code">Kod źródłowy</string>
     <string name="settings_desktop_app">Pobierz aplikację pulpitową</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Anuluj</string>

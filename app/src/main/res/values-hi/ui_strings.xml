@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"पहले एक खाता कनेक्ट करें"</string>
     <string name="set_account" formatted="false">"Spotify खाता कनेक्ट करें"</string>
     <string name="mod_connect_sub" formatted="false">"अपने व्यक्तिगत या कस्टम ऐडऑन सर्वर यूआरएल से कनेक्ट करें"</string>
-    <string name="profile_connect_with_us" formatted="false">"हमसे जुड़ें"</string>
     <string name="set_connected" formatted="false">"जुड़ा हुआ"</string>
     <string name="set_connected_sp_dc" formatted="false">"कनेक्टेड (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Last.fm से कनेक्ट हो रहा है…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"बास ड्रॉप्स के लिए पूरी ताकत वाली पल्स।"</string>
     <string name="player_fullscreen_lyrics" formatted="false">"फ़ुलस्क्रीन गीत"</string>
     <string name="profile_get_better_recommendations" formatted="false">"बेहतर अनुशंसाएँ प्राप्त करें"</string>
-    <string name="set_community_support_sub" formatted="false">"वास्तविक समय में सहायता प्राप्त करें, बग की रिपोर्ट करें, नई रिलीज़ खोजें और डेवलपर समुदाय से सीधे जुड़ें।"</string>
     <string name="set_haptic_mode" formatted="false">"हैप्टिक मोड"</string>
     <string name="haptics_usb_paused" formatted="false">"बिट-परफेक्ट USB DAC बाईपास सक्रिय होने पर हैप्टिक्स निलंबित हो गया"</string>
     <string name="set_hardware" formatted="false">"हार्डवेयर"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"स्वतंत्र गति और पिच खिंचाव"</string>
     <string name="set_india" formatted="false">"भारत"</string>
     <string name="player_intensity" formatted="false">"तीव्रता"</string>
-    <string name="profile_join_support" formatted="false">"समर्थन से जुड़ें"</string>
     <string name="set_sync_library_sub" formatted="false">"अपनी YT म्यूजिक लाइब्रेरी को MELOFY के साथ समन्वयित रखें"</string>
     <string name="player_kick_cue_value_ms">"किक क्यू +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm केवल एक हस्ताक्षरित सत्र के माध्यम से स्क्रॉल करने की अनुमति देता है, और ब्राउज़र के बिना इसे प्राप्त करने का एकमात्र तरीका आपका पासवर्ड है। इसे HTTPS पर सीधे Last.fm पर एक बार भेजा जाता है, और कभी संग्रहीत नहीं किया जाता है।"</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"म्यूजिक हेप्टिक्स"</string>
     <string name="haptics_native_filters" formatted="false">"पूरे गीत के लिए मूल; फिल्टर के लिए डीएसपी"</string>
     <string name="profile_browser_hint" formatted="false">"लिंक खोलने के लिए कोई ब्राउज़र उपलब्ध नहीं है"</string>
-    <string name="profile_no_browser" formatted="false">"कोई ब्राउज़र या टेलीग्राम ऐप उपलब्ध नहीं है"</string>
     <string name="video_no_match_hint" formatted="false">"कोई संभावित मिलान नहीं मिला. ऊपर सटीक YouTube लिंक चिपकाएँ।"</string>
     <string name="pl_create_hint" formatted="false">"अभी तक कोई प्लेलिस्ट नहीं. नीचे अपनी पहली प्लेलिस्ट बनाएं."</string>
     <string name="profile_ok_thanks" formatted="false">"ठीक है, धन्यवाद"</string>

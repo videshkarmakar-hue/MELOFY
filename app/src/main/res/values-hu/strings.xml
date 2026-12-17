@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Továbbiak tőlünk</string>
     <string name="settings_diagnostics">Diagnosztika exportálása</string>
     <string name="settings_diagnostics_sub">Naplók megosztása hibaelhárításhoz</string>
-    <string name="settings_source_code">Forráskód</string>
     <string name="settings_desktop_app">Asztali alkalmazás letöltése</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Mégse</string>

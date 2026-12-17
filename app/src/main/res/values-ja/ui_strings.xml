@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"最初にアカウントを接続する"</string>
     <string name="set_account" formatted="false">"Spotifyアカウントに接続"</string>
     <string name="mod_connect_sub" formatted="false">"個人またはカスタムアドオンサーバーのURLに接続します"</string>
-    <string name="profile_connect_with_us" formatted="false">"私たちとつながります"</string>
     <string name="set_connected" formatted="false">"接続しました"</string>
     <string name="set_connected_sp_dc" formatted="false">"接続済み (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Connecting to Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"低音ドロップ用のフル強度パルス。"</string>
     <string name="player_fullscreen_lyrics" formatted="false">"全画面表示の歌詞"</string>
     <string name="profile_get_better_recommendations" formatted="false">"より良いおすすめを入手する"</string>
-    <string name="set_community_support_sub" formatted="false">"リアルタイムの支援、バグの報告、新しいリリースの発見、開発者コミュニティと直接つながりましょう。"</string>
     <string name="set_haptic_mode" formatted="false">"Haptic Mode"</string>
     <string name="haptics_usb_paused" formatted="false">"ビットパーフェクトUSB DACバイパスがアクティブ中にハプティクスが一時停止されます"</string>
     <string name="set_hardware" formatted="false">"ハードウェア"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"独立したテンポとピッチのストレッチ"</string>
     <string name="set_india" formatted="false">"インド"</string>
     <string name="player_intensity" formatted="false">"強度"</string>
-    <string name="profile_join_support" formatted="false">"サポートに参加"</string>
     <string name="set_sync_library_sub" formatted="false">"YT Music ライブラリを MELOFY と同期してください"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm は署名されたセッションを通してのみscrobbling を許可し、ブラウザなしで得る唯一の方法はあなたのパスワードである。 HTTPS経由でLast.fmに直接送信され、保存されることはありません。"</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"音楽ハプティックス"</string>
     <string name="haptics_native_filters" formatted="false">"全曲用ネイティブ; フィルタ用 DSP"</string>
     <string name="profile_browser_hint" formatted="false">"リンクを開くためのブラウザがありません"</string>
-    <string name="profile_no_browser" formatted="false">"ブラウザまたはTelegramアプリが利用できません"</string>
     <string name="video_no_match_hint" formatted="false">"一致する可能性がありません。上記のYouTubeリンクを貼り付けてください。"</string>
     <string name="pl_create_hint" formatted="false">"プレイリストはまだありません。以下に最初のプレイリストを作成してください。"</string>
     <string name="profile_ok_thanks" formatted="false">"ありがとうございます"</string>

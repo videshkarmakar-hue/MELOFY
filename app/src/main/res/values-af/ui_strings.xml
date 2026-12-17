@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Koppel eers 'n rekening"</string>
     <string name="set_account" formatted="false">"Koppel Spotify-rekening"</string>
     <string name="mod_connect_sub" formatted="false">"Koppel aan jou persoonlike of pasgemaakte Addon-bediener-URL"</string>
-    <string name="profile_connect_with_us" formatted="false">"Maak kontak met ons"</string>
     <string name="set_connected" formatted="false">"Gekoppel"</string>
     <string name="set_connected_sp_dc" formatted="false">"Gekoppel (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Koppel tans aan Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Volsterkte pulse vir basdruppels."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Volskerm lirieke"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Kry beter aanbevelings"</string>
-    <string name="set_community_support_sub" formatted="false">"Kry intydse bystand, rapporteer foute, ontdek nuwe vrystellings en maak direk kontak met die ontwikkelaargemeenskap."</string>
     <string name="set_haptic_mode" formatted="false">"Haptiese modus"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptics opgeskort terwyl Bit-Perfect USB DAC-omleiding aktief is"</string>
     <string name="set_hardware" formatted="false">"Hardeware"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Onafhanklike tempo en toonhoogte strek"</string>
     <string name="set_india" formatted="false">"Indië"</string>
     <string name="player_intensity" formatted="false">"Intensiteit"</string>
-    <string name="profile_join_support" formatted="false">"Sluit aan by ondersteuning"</string>
     <string name="set_sync_library_sub" formatted="false">"Hou jou YT Musiek-biblioteek gesinchroniseer met MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm laat slegs deur 'n getekende sessie scrobbling toe, en die enigste manier om een sonder 'n blaaier te kry, is met jou wagwoord. Dit word een keer, direk na Last.fm oor HTTPS gestuur, en nooit gestoor nie."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Musiek Haptics"</string>
     <string name="haptics_native_filters" formatted="false">"Inheems vir hele liedjie; DSP vir filters"</string>
     <string name="profile_browser_hint" formatted="false">"Geen blaaier beskikbaar om skakel oop te maak nie"</string>
-    <string name="profile_no_browser" formatted="false">"Geen blaaier of Telegram-toepassing beskikbaar nie"</string>
     <string name="video_no_match_hint" formatted="false">"Geen waarskynlike passings gevind nie. Plak die presiese YouTube-skakel hierbo."</string>
     <string name="pl_create_hint" formatted="false">"Nog geen snitlyste nie. Skep jou eerste snitlys hieronder."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, dankie"</string>

@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Mere Fra Os</string>
     <string name="settings_diagnostics">Eksporter diagnostik</string>
     <string name="settings_diagnostics_sub">Del logs til fejlfinding</string>
-    <string name="settings_source_code">Kilde Kode</string>
     <string name="settings_desktop_app">Download Desktopapp</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Annuller</string>

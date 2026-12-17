@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Více od nás</string>
     <string name="settings_diagnostics">Exportovat diagnostiku</string>
     <string name="settings_diagnostics_sub">Sdílet protokoly pro řešení problémů</string>
-    <string name="settings_source_code">Zdrojový kód</string>
     <string name="settings_desktop_app">Stáhnout desktopovou aplikaci</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Zrušit</string>

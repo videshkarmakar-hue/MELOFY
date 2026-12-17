@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Bizning boshqa ilovalarimiz</string>
     <string name="settings_diagnostics">Diagnostikani eksport qilish</string>
     <string name="settings_diagnostics_sub">Nosozliklarni bartaraf etish uchun jurnallarni ulashing</string>
-    <string name="settings_source_code">Manba kodi</string>
     <string name="settings_desktop_app">Kompyuter ilovasini yuklab olish</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Bekor qilish</string>

@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">開発者の他のアプリ</string>
     <string name="settings_diagnostics">診断情報をエクスポート</string>
     <string name="settings_diagnostics_sub">トラブルシューティング用にログを共有</string>
-    <string name="settings_source_code">ソースコード</string>
     <string name="settings_desktop_app">デスクトップアプリをダウンロード</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">キャンセル</string>

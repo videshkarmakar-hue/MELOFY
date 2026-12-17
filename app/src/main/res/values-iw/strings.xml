@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">עוד מאיתנו</string>
     <string name="settings_diagnostics">ייצוא נתוני אבחון</string>
     <string name="settings_diagnostics_sub">שיתוף יומנים לפתרון תקלות</string>
-    <string name="settings_source_code">קוד מקור</string>
     <string name="settings_desktop_app">הורדת אפליקציית שולחן העבודה</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">ביטול</string>

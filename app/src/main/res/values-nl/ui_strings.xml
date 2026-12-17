@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Verbind eerst een account"</string>
     <string name="set_account" formatted="false">"Verbind Spotify-account"</string>
     <string name="mod_connect_sub" formatted="false">"Verbind met uw persoonlijke of aangepaste Addon server URL"</string>
-    <string name="profile_connect_with_us" formatted="false">"Verbind met ons"</string>
     <string name="set_connected" formatted="false">"Verbonden"</string>
     <string name="set_connected_sp_dc" formatted="false">"Verbonden (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Verbinden met Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Full-strength pulseert voor basstromen."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Volledig scherm songteksten"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Betere aanbevelingen verkrijgen"</string>
-    <string name="set_community_support_sub" formatted="false">"Krijg real-time bijstand, rapporteer bugs, ontdek nieuwe releases en maak rechtstreeks verbinding met de developer community."</string>
     <string name="set_haptic_mode" formatted="false">"Haptische modus"</string>
     <string name="haptics_usb_paused" formatted="false">"Haptics geschorst terwijl Bit-Perfect USB DAC bypass actief is"</string>
     <string name="set_hardware" formatted="false">"Hardware"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Onafhankelijk tempo en toonhoogte stretch"</string>
     <string name="set_india" formatted="false">"Indië"</string>
     <string name="player_intensity" formatted="false">"Intensiteit"</string>
-    <string name="profile_join_support" formatted="false">"Aansluiten bij ondersteuning"</string>
     <string name="set_sync_library_sub" formatted="false">"Houd je YT Music bibliotheek gesynchroniseerd met MELOFY"</string>
     <string name="player_kick_cue_value_ms">"KICK CUE +%1$sms"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm kan alleen scrobben door een ondertekende sessie, en de enige manier om er een te krijgen zonder een browser is met uw wachtwoord. Het wordt eenmaal verzonden, rechtstreeks naar Last.fm boven HTTPS, en nooit opgeslagen."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Muziek captieken"</string>
     <string name="haptics_native_filters" formatted="false">"Oorspronkelijk voor het hele nummer; DSP voor filters"</string>
     <string name="profile_browser_hint" formatted="false">"Geen browser beschikbaar om link te openen"</string>
-    <string name="profile_no_browser" formatted="false">"Geen browser of Telegram app beschikbaar"</string>
     <string name="video_no_match_hint" formatted="false">"Geen waarschijnlijke overeenkomsten gevonden. Plak de exacte YouTube-link hierboven."</string>
     <string name="pl_create_hint" formatted="false">"Nog geen afspeellijsten. Maak hieronder je eerste afspeellijst."</string>
     <string name="profile_ok_thanks" formatted="false">"OK, bedankt"</string>

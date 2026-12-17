@@ -300,7 +300,6 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import com.videshkarmakar.melofy.ui.common.ExpressiveInlineLoadingIndicator
 import com.videshkarmakar.melofy.ui.common.ExpressiveMotion
-import com.videshkarmakar.melofy.ui.support.SupportPromptArtwork
 import com.videshkarmakar.melofy.ui.common.PlaylistCover
 import com.videshkarmakar.melofy.ui.common.TrackContextMenuSheet
 import com.videshkarmakar.melofy.ui.common.TrackMenuCapabilities
@@ -387,7 +386,6 @@ internal fun FullPlayerLandscape(
         modifier = Modifier.fillMaxSize(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SupportPromptArtwork(Modifier.weight(1f).fillMaxHeight(), accent = ambientColor) {
         if (hideArtwork) {
             Spacer(Modifier.fillMaxSize())
         } else LandscapeArtworkPane(
@@ -405,7 +403,6 @@ internal fun FullPlayerLandscape(
             onEnterFullscreen = onEnterFullscreen,
             modifier = Modifier.fillMaxSize(),
         )
-        }
 
         // Right Column: Controls & Metadata
         Column(

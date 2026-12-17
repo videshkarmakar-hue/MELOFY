@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Детальніше від нас</string>
     <string name="settings_diagnostics">Експортувати діагностику</string>
     <string name="settings_diagnostics_sub">Поділитися журналами для усунення несправностей</string>
-    <string name="settings_source_code">Початковий код</string>
     <string name="settings_desktop_app">Завантажити застосунок для робочого столу</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Скасувати</string>

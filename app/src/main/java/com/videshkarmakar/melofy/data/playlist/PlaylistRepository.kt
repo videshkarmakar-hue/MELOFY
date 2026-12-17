@@ -676,11 +676,6 @@ class PlaylistRepository @Inject constructor(
         mirrorRequests.trySend(Unit)
     }
 
-    internal fun notifyCompanionLibraryChanged() {
-        syncPublicMirrorInBackground()
-        _changes.tryEmit(Unit)
-    }
-
     private fun SavedPlaylistEntity.toDomain(): SavedPlaylist {
         val tracks = try {
             json.decodeFromString<List<StoredTrack>>(tracksJson).map { it.toGenerated() }

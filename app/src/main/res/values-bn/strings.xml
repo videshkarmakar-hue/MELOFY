@@ -274,7 +274,6 @@
     <string name="settings_more_from_us">আমাদের কাছ থেকে আরও</string>
     <string name="settings_diagnostics">এক্সপোর্ট ডায়াগনস্টিকস</string>
     <string name="settings_diagnostics_sub">সমস্যা সমাধানের জন্য লগ শেয়ার করুন৷</string>
-    <string name="settings_source_code">সোর্স কোড</string>
     <string name="settings_desktop_app">ডেস্কটপ অ্যাপ ডাউনলোড করুন</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">বাতিল</string>

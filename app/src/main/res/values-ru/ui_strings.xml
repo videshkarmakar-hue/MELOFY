@@ -133,7 +133,6 @@
     <string name="set_connect_an_account_first" formatted="false">"Сначала подключите аккаунт"</string>
     <string name="set_account" formatted="false">"Подключить аккаунт Spotify"</string>
     <string name="mod_connect_sub" formatted="false">"Подключиться к вашему персональному или пользовательскому URL сервера Addon"</string>
-    <string name="profile_connect_with_us" formatted="false">"Свяжитесь с нами"</string>
     <string name="set_connected" formatted="false">"Подключено"</string>
     <string name="set_connected_sp_dc" formatted="false">"Подключено (sp_dc)"</string>
     <string name="set_connecting_to_last_fm" formatted="false">"Подключение к Last.fm…"</string>
@@ -167,7 +166,6 @@
     <string name="haptics_strong_pulses" formatted="false">"Полномощные импульсы для басовых капель."</string>
     <string name="player_fullscreen_lyrics" formatted="false">"Полноэкранный текст"</string>
     <string name="profile_get_better_recommendations" formatted="false">"Получите лучшие рекомендации"</string>
-    <string name="set_community_support_sub" formatted="false">"Получите помощь в реальном времени, сообщайте об ошибках, находите новые релизы и связывайтесь напрямую с сообществом разработчиков."</string>
     <string name="set_haptic_mode" formatted="false">"Режим капли"</string>
     <string name="haptics_usb_paused" formatted="false">"Взвешенная дезактивация, пока активен Bit-Perfect USB DAC байпасс"</string>
     <string name="set_hardware" formatted="false">"Аппаратное"</string>
@@ -189,7 +187,6 @@
     <string name="player_pitch_sub" formatted="false">"Независимый темп и высота"</string>
     <string name="set_india" formatted="false">"Индия"</string>
     <string name="player_intensity" formatted="false">"Интенсивность"</string>
-    <string name="profile_join_support" formatted="false">"Поддержка"</string>
     <string name="set_sync_library_sub" formatted="false">"Синхронизируйте свою библиотеку YT Music с MELOFY"</string>
     <string name="player_kick_cue_value_ms">"ВЫБРАТЬ КУПИТЬ +%1$sмс"</string>
     <string name="auth_lastfm_password_privacy_sub" formatted="false">"Last.fm позволяет скробблинг только через подписанный сеанс, и единственный способ получить его без браузера - ваш пароль. Отправляется один раз, непосредственно на Last.fm по HTTPS, и никогда не хранится."</string>
@@ -213,7 +210,6 @@
     <string name="common_music_haptics" formatted="false">"Музыкальные проигрыватели"</string>
     <string name="haptics_native_filters" formatted="false">"Родной для всей песни; DSP для фильтров"</string>
     <string name="profile_browser_hint" formatted="false">"Нет доступных браузеров для открытия ссылки"</string>
-    <string name="profile_no_browser" formatted="false">"Браузер или приложение Telegram не доступно"</string>
     <string name="video_no_match_hint" formatted="false">"Скорее всего совпадений не найдено. Вставьте ссылку на YouTube выше."</string>
     <string name="pl_create_hint" formatted="false">"Плейлисты пока не созданы. Создайте свой первый плейлист ниже."</string>
     <string name="profile_ok_thanks" formatted="false">"ОК, спасибо"</string>

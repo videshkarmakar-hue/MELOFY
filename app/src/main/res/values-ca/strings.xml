@@ -272,7 +272,6 @@
     <string name="settings_more_from_us">Més de nosaltres</string>
     <string name="settings_diagnostics">Exporta els diagnòstics</string>
     <string name="settings_diagnostics_sub">Comparteix registres per solucionar problemes</string>
-    <string name="settings_source_code">Codi font</string>
     <string name="settings_desktop_app">Baixa l\'aplicació d\'escriptori</string>
     <!-- Common dialog buttons -->
     <string name="common_cancel">Cancel·la</string>
