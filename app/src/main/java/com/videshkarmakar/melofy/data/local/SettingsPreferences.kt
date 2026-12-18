@@ -282,8 +282,9 @@ data class MiscSettings(
     val lyricsFontScale: Float = 1.0f,
     /** Synced and plain lyrics centred instead of following each row's singer side. */
     val lyricsCentered: Boolean = false,
-    /** Blend the end of one queued track into the beginning of the next. */
-    val crossfadeEnabled: Boolean = false,
+    /** Blend the end of one queued track into the beginning of the next.
+     *  Locked on: the stored key is ignored (see SettingsPreferences.settings). */
+    val crossfadeEnabled: Boolean = true,
     /** When the queue runs out, keep playing similar songs (radio). Off = stop at the end. */
     val autoplaySimilarEnabled: Boolean = true,
     /** Crossfade length in seconds; kept within the native settings slider range. */
@@ -711,9 +712,12 @@ class SettingsPreferences @Inject constructor(
                 lyricsOffsetMs = (p.readSafely(Keys.LYRICS_OFFSET_MS) ?: 0L).coerceIn(-10000L, 10000L),
                 lyricsFontScale = (p.readSafely(Keys.LYRICS_FONT_SCALE) ?: 1.0f).coerceIn(0.7f, 1.5f),
                 lyricsCentered = p.readSafely(Keys.LYRICS_CENTERED) ?: false,
-                crossfadeEnabled = p.readSafely(Keys.CROSSFADE_ENABLED) ?: false,
+                // Crossfade is locked on at 5s: stored values are ignored so
+                // an old backup or a stale install cannot turn it off or
+                // change the duration.
+                crossfadeEnabled = true,
                 autoplaySimilarEnabled = p.readSafely(Keys.AUTOPLAY_SIMILAR_ENABLED) ?: true,
-                crossfadeSeconds = (p.readSafely(Keys.CROSSFADE_SECONDS) ?: 5).coerceIn(1, 12),
+                crossfadeSeconds = 5,
                 lyricsStyle = LyricsStyle.fromId(p.readSafely(Keys.LYRICS_STYLE)),
                 seekbarStyle = SeekbarStyle.fromId(p.readSafely(Keys.SEEKBAR_STYLE), p.readSafely(Keys.WAVY_SEEKBAR_ENABLED)),
                 wavySeekbarEnabled = SeekbarStyle.fromId(p.readSafely(Keys.SEEKBAR_STYLE), p.readSafely(Keys.WAVY_SEEKBAR_ENABLED)) == SeekbarStyle.WAVY,
@@ -1248,14 +1252,16 @@ class SettingsPreferences @Inject constructor(
         dataStore.edit { it[Keys.AUTOPLAY_SIMILAR_ENABLED] = enabled }
     }
 
+    // Locked settings: setters keep their signature for existing callers
+    // (phone and TV settings alike) but always persist the locked value.
     suspend fun setCrossfadeEnabled(enabled: Boolean) {
         dataStore.edit {
-            it[Keys.CROSSFADE_ENABLED] = enabled
+            it[Keys.CROSSFADE_ENABLED] = true
         }
     }
 
     suspend fun setCrossfadeSeconds(seconds: Int) {
-        dataStore.edit { it[Keys.CROSSFADE_SECONDS] = seconds.coerceIn(1, 12) }
+        dataStore.edit { it[Keys.CROSSFADE_SECONDS] = 5 }
     }
 
     suspend fun setLyricsStyle(style: LyricsStyle) {

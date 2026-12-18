@@ -45,14 +45,17 @@ data class ThemePrefs(
     val accentLight: String = "#5ADBBC",
     val accentMode: AccentMode = AccentMode.DYNAMIC,
     val amoled: Boolean = false,
-    /** Optional translucent glass chrome. Off by default for clean Material You Expressive surfaces. */
-    val liquidGlass: Boolean = false,
-    /** Optional compact Material 3 floating dock instead of the standard bottom tabs. */
-    val md3NavBar: Boolean = false,
+    /** Translucent glass chrome. Locked on: the stored key is ignored so
+     *  backups/imports cannot turn it back off. */
+    val liquidGlass: Boolean = true,
+    /** Compact Material 3 floating dock instead of the standard bottom tabs.
+     *  Locked on for the same reason as [liquidGlass]. */
+    val md3NavBar: Boolean = true,
     /** Whether bottom navigation tabs are completely hidden. */
     val hideNavTabs: Boolean = false,
-    /** Haptic feedback on taps, buttons, toggles and gestures across the app. */
-    val uiHaptics: Boolean = true,
+    /** Haptic feedback on taps, buttons, toggles and gestures across the app.
+     *  Locked off: the stored key is ignored. */
+    val uiHaptics: Boolean = false,
     /** Dedicated MELOFY Signature Theme inspired by the app logo icon (#C9FB00 & #012226). */
     val melofyTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
@@ -89,10 +92,13 @@ class ThemePreferences @Inject constructor(
                 accentLight = p.readSafely(Keys.ACCENT_LIGHT) ?: "#5ADBBC",
                 accentMode = AccentMode.fromStorage(p.readSafely(Keys.ACCENT_MODE)),
                 amoled = p.readSafely(Keys.AMOLED) ?: false,
-                liquidGlass = p.readSafely(Keys.LIQUID_GLASS) ?: false,
-                md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: false,
+                // Liquid Glass, the MD3 nav bar and UI haptics are locked
+                // (on, on, off): stored values are ignored so an old backup
+                // or a stale install cannot resurrect the opposite state.
+                liquidGlass = true,
+                md3NavBar = true,
                 hideNavTabs = p.readSafely(Keys.HIDE_NAV_TABS) ?: false,
-                uiHaptics = p.readSafely(Keys.UI_HAPTICS) ?: true,
+                uiHaptics = false,
                 melofyTheme = p.readSafely(Keys.MELOFY_THEME) ?: false,
                 useLegacyColors = true,
                 appIcon = AppIcon.fromId(p.readSafely(Keys.APP_ICON)),
@@ -156,12 +162,14 @@ class ThemePreferences @Inject constructor(
         dataStore.edit { it[Keys.AMOLED] = enabled }
     }
 
+    // Locked settings: setters keep their signature for existing callers
+    // (including backup restore) but always persist the locked value.
     suspend fun setLiquidGlass(enabled: Boolean) {
-        dataStore.edit { it[Keys.LIQUID_GLASS] = enabled }
+        dataStore.edit { it[Keys.LIQUID_GLASS] = true }
     }
 
     suspend fun setMd3NavBar(enabled: Boolean) {
-        dataStore.edit { it[Keys.MD3_NAV_BAR] = enabled }
+        dataStore.edit { it[Keys.MD3_NAV_BAR] = true }
     }
 
     suspend fun setHideNavTabs(enabled: Boolean) {
@@ -169,7 +177,7 @@ class ThemePreferences @Inject constructor(
     }
 
     suspend fun setUiHaptics(enabled: Boolean) {
-        dataStore.edit { it[Keys.UI_HAPTICS] = enabled }
+        dataStore.edit { it[Keys.UI_HAPTICS] = false }
     }
 
     suspend fun setLegacyColors(enabled: Boolean) {

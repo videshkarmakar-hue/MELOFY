@@ -1191,6 +1191,7 @@ fun SettingsScreen(
                                 },
                                 checked = misc.crossfadeEnabled,
                                 onCheckedChange = viewModel::setCrossfadeEnabled,
+                                enabled = false,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.crossfade"),
                             )
@@ -1200,6 +1201,7 @@ fun SettingsScreen(
                                 CrossfadeDurationRow(
                                     seconds = misc.crossfadeSeconds,
                                     onSecondsChange = viewModel::setCrossfadeSeconds,
+                                    enabled = false,
                                     position = position,
                                     isHighlighted = (highlightedSettingId == "audio.crossfade_duration"),
                                 )
@@ -1548,8 +1550,9 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_liquid_glass),
                                 subtitle = stringResource(R.string.settings_liquid_glass_sub),
-                                checked = theme?.liquidGlass ?: false,
+                                checked = theme?.liquidGlass ?: true,
                                 onCheckedChange = viewModel::setLiquidGlass,
+                                enabled = false,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.liquid_glass"),
                             )
@@ -1559,8 +1562,9 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_md3_nav_bar),
                                 subtitle = stringResource(R.string.settings_md3_nav_bar_sub),
-                                checked = theme?.md3NavBar ?: false,
+                                checked = theme?.md3NavBar ?: true,
                                 onCheckedChange = viewModel::setMd3NavBar,
+                                enabled = false,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.md3_nav_bar"),
                             )
@@ -1592,8 +1596,9 @@ fun SettingsScreen(
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_ui_haptics),
                                 subtitle = stringResource(R.string.settings_ui_haptics_sub),
-                                checked = theme?.uiHaptics ?: true,
+                                checked = theme?.uiHaptics ?: false,
                                 onCheckedChange = viewModel::setUiHaptics,
+                                enabled = false,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.ui_haptics"),
                             )

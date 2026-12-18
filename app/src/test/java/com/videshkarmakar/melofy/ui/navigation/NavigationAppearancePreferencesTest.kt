@@ -17,31 +17,41 @@ import org.junit.Test
 
 class NavigationAppearancePreferencesTest {
     @Test
-    fun material3IsOptInAndUsesThePersistedNavigationKey() = runTest {
+    fun material3NavBarIsLockedOnRegardlessOfStoredValue() = runTest {
         val store = MemoryPreferences()
         val preferences = ThemePreferences(store)
-        assertFalse(preferences.prefs.first().md3NavBar)
+        assertTrue(preferences.prefs.first().md3NavBar)
 
-        preferences.setMd3NavBar(true)
+        // The setter keeps its signature but the value is locked on, so a
+        // stale caller (or an old backup restore) cannot turn it off.
+        preferences.setMd3NavBar(false)
 
         assertEquals(true, store.data.first()[booleanPreferencesKey("lw_md3NavBar")])
-        // A fresh consumer must read the saved choice, not a local switch state.
+        // A fresh consumer must read the locked choice, not a local switch state.
         assertTrue(ThemePreferences(store).prefs.first().md3NavBar)
-        preferences.setMd3NavBar(false)
-        assertFalse(ThemePreferences(store).prefs.first().md3NavBar)
+    }
+
+    @Test
+    fun uiHapticsAreLockedOff() = runTest {
+        val preferences = ThemePreferences(MemoryPreferences())
+        assertFalse(preferences.prefs.first().uiHaptics)
+
+        preferences.setUiHaptics(true)
+        assertFalse(preferences.prefs.first().uiHaptics)
     }
 
     @Test
     fun glassAndThemeChangesDoNotResetTheNavigationStyle() = runTest {
         val preferences = ThemePreferences(MemoryPreferences())
         preferences.setMd3NavBar(true)
+        // Liquid Glass is locked on: asking for off keeps it on.
         preferences.setLiquidGlass(false)
         preferences.setThemeMode(ThemeMode.DARK)
         preferences.setManualAccent("#2196C6", "#60C6FF")
 
         val saved = preferences.prefs.first()
         assertTrue(saved.md3NavBar)
-        assertFalse(saved.liquidGlass)
+        assertTrue(saved.liquidGlass)
         assertEquals(ThemeMode.DARK, saved.themeMode)
     }
 

@@ -278,6 +278,7 @@ internal fun CrossfadeDurationRow(
     seconds: Int,
     onSecondsChange: (Int) -> Unit,
     position: GroupPosition = GroupPosition.SINGLE,
+    enabled: Boolean = true,
     isHighlighted: Boolean = false,
 ) {
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -325,6 +326,7 @@ internal fun CrossfadeDurationRow(
             }
             Slider(
                 value = sliderValue,
+                enabled = enabled,
                 onValueChange = { value ->
                     isDragging = true
                     val rounded = value.roundToInt().coerceIn(1, 12)

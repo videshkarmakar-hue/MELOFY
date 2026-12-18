@@ -2,6 +2,7 @@ package com.videshkarmakar.melofy.data.local
 
 import android.content.Context
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import com.google.common.truth.Truth.assertThat
 import com.videshkarmakar.melofy.ui.settings.EntryType
 import com.videshkarmakar.melofy.ui.settings.SettingsSearchIndex
@@ -36,12 +37,23 @@ class NowPlayingMediaGlassPreferenceTest {
 
             prefs.setNowPlayingMediaGlassEnabled(true)
             withTimeout(5_000L) { prefs.settings.first { it.nowPlayingMediaGlassEnabled } }
-            assertThat(theme.prefs.first().liquidGlass).isFalse()
+            // Global glass is locked on, so toggling the per-screen glass on
+            // must leave it on (unchanged), not turn it off.
+            assertThat(theme.prefs.first().liquidGlass).isTrue()
 
             theme.setLiquidGlass(true)
             prefs.setNowPlayingMediaGlassEnabled(false)
             withTimeout(5_000L) { prefs.settings.first { !it.nowPlayingMediaGlassEnabled } }
-            assertThat(withTimeout(5_000L) { theme.prefs.first { it.liquidGlass } }.liquidGlass).isTrue()
+            // Global glass is locked on, so first { it.liquidGlass } would
+            // return instantly and race the scope teardown below against the
+            // still-renaming write. Wait on the stored key instead.
+            withTimeout(5_000L) {
+                store.data.first {
+                    it[booleanPreferencesKey("lw_liquidGlass")] == true &&
+                        it[booleanPreferencesKey("lw_now_playing_media_glass_enabled")] == false
+                }
+            }
+            assertThat(theme.prefs.first().liquidGlass).isTrue()
         } finally {
             scope.coroutineContext.job.cancelAndJoin()
         }
