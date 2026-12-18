@@ -20,6 +20,14 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 - **Tag == APK:** a release tag must equal `v<versionName>` compiled into its
   APK, verified with `aapt dump badging`. A newer tag on an older APK
   (v2.0.0.1 shipped 2.0.0.0) loops the forced updater forever.
+- **Auto-release:** after any versioned build/update, run
+  `scripts/auto-release.ps1` (on this machine:
+  `powershell -ExecutionPolicy Bypass -File scripts\auto-release.ps1 ...`)
+  or `.sh`: commits if asked, verifies APK
+  badging == tag, pushes branch + `v<versionName>`, waits for CI to publish
+  that exact Release. Never hand-upload a Release. All workflows set
+  `GIT_DEFAULT_HASH: sha256` — without it every Actions checkout fails with
+  "mismatched algorithms" on this SHA-256 repo.
 - **Every lane** (`melofy-release.yml`, `release.yml`, `build.yml`,
   `release-assets.yml`) reads `:app:printVersion`. Guard:
   `grep -rn "versionName = \|run_number" .github/workflows` must show no

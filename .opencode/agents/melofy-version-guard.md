@@ -76,10 +76,33 @@ Stop and fix the source, not the symptom:
   the app-side guard in `data/update/AppUpdateRepository.kt`
   (`isUpdateInstalled`) must also be kept intact.
 
+## Auto-release automation (run after every versioned build)
+
+When a change is built/updated into a new version APK, publishing is
+automatic — **never hand-upload to the Releases page** (that is how
+`v2.0.0.1` shipped a `2.0.0.0` APK under a newer tag):
+
+1. Run `scripts/auto-release.ps1 -Message "<msg>"` (Windows; on this
+   machine use `powershell -ExecutionPolicy Bypass -File
+   .\scripts\auto-release.ps1 ...`) or
+   `scripts/auto-release.sh -m "<msg>"` (Linux/macOS). It commits if asked,
+   reads `:app:printVersion`, builds and verifies APK badging == tag
+   version, pushes branch + synced tag `v<versionName>`, then waits until
+   CI publishes the matching GitHub Release and prints its URL.
+2. CI (`melofy-release.yml`, push to `main`) is the publisher: it
+   re-derives the same version from the same commit, fails before
+   publishing if badging differs, and publishes
+   `MELOFY-debug-<version>.apk`. Verify release URL + asset digest in
+   your report. Workflows set `GIT_DEFAULT_HASH: sha256` — without it
+   every Actions checkout fails on this SHA-256 repo.
+3. If the script times out, check the Actions run for the commit; do not
+   hand-create the release/tag as a shortcut.
+
 ## Boundaries
 
 - You do not invent versions, pick marketing versions, or bump major/minor
   without the user asking. Major/minor stay `2.0` unless the user changes
   the formula in `app/build.gradle.kts`.
-- You do not commit, tag, or push unless the user asked for it — but when
-  they do, this checklist runs first, every time.
+- You do not commit, tag, or push unless the user asked for it, or asked
+  for a versioned build (then run the auto-release automation above) —
+  but when they do, this checklist runs first, every time.

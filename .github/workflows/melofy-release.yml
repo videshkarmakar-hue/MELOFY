@@ -3,15 +3,21 @@ name: MELOFY - Automatic Debug APK & Release
 on:
   push:
     branches:
-      - '**'
+      - main
   workflow_dispatch:
 
 permissions:
   contents: write
 
+env:
+  # This repo is SHA-256. Without this, checkout's git negotiates SHA-1 and
+  # every job dies at checkout ("mismatched algorithms: client sha1; server sha256").
+  GIT_DEFAULT_HASH: sha256
+
 concurrency:
   group: melofy-auto-release
-  cancel-in-progress: true
+  # Queue instead of cancelling: every push must get its own synced release.
+  cancel-in-progress: false
 
 jobs:
   build-and-release:
@@ -94,6 +100,21 @@ jobs:
 
           echo "APK generated successfully!"
           ls -lh release/
+
+      # 7b. Verify the APK really carries this tag's version before publishing.
+      # A tag newer than its APK (v2.0.0.1 shipped a 2.0.0.0 binary) loops the
+      # in-app updater forever, so a mismatch fails the release, not the user.
+      - name: Verify APK version matches tag
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.VERSION }}
+          VERSION_CODE: ${{ steps.version.outputs.VERSION_CODE }}
+        run: |
+          AAPT=$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)/aapt
+          test -x "$AAPT"
+          "$AAPT" dump badging "release/MELOFY-debug-${VERSION}.apk" | head -n1
+          "$AAPT" dump badging "release/MELOFY-debug-${VERSION}.apk" \
+            | grep -F "versionCode='${VERSION_CODE}' versionName='${VERSION}'"
 
       # 8. Publish GitHub Release
       - name: Publish MELOFY GitHub Release

@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+env:
+  # SHA-256 repo: without this, checkout negotiates SHA-1 and fails ("mismatched algorithms").
+  GIT_DEFAULT_HASH: sha256
+
 jobs:
   sync:
     runs-on: ubuntu-latest

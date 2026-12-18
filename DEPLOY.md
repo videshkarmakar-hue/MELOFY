@@ -218,10 +218,18 @@ necessity, and they reappear on the next launch.
 
 ### Auto lane (every push)
 
-Nothing to do. Push to `main`; `melofy-release.yml` reads the git-derived
-version, builds a debug APK whose compiled `versionName` equals the tag
-`v2.0.<commit count>`, and publishes a prerelease. Installs on the auto lane
-see the update within one app open (or 6 hours in the background).
+Nothing to do by hand. Push to `main` (only `main` triggers it; runs queue
+instead of cancelling) and `melofy-release.yml` reads the git-derived
+version, builds a debug APK, verifies its badging equals `v<versionName>`,
+and publishes the prerelease with that tag. To drive the whole flow from
+here — commit, build, verify, push branch+tag, wait for the published
+Release — run `scripts/auto-release.ps1 -Message "..."` (Windows) or
+`scripts/auto-release.sh -m "..."`. Never hand-upload a Release asset: a
+manual upload is how `v2.0.0.1` shipped a `2.0.0.0` APK. All workflows set
+`GIT_DEFAULT_HASH: sha256` because this repo is SHA-256; without it Actions
+checkouts fail with "mismatched algorithms: client sha1; server sha256".
+Installs on the auto lane see the update within one app open (or 6 hours
+in the background).
 
 ### Signed lane (what real users install)
 
