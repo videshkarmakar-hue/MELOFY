@@ -37,30 +37,24 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # 4. Generate next version automatically
-      # The tag must stay NEWER than the versionName shipped in
-      # app/build.gradle.kts (currently 2.0.0.0) or installed apps will
-      # never see the update, and the built APK must carry the same
-      # versionName/versionCode as the tag or the updater would loop.
-      # Major/minor come from build.gradle.kts; the patch is this
-      # workflow's run number, which increases on every push.
+      # 4. Version comes from app/build.gradle.kts (`2.0.<commit count>`), so
+      # the tag and the APK built below always carry the same
+      # versionName/versionCode and every push produces a new version. Never
+      # stamp a tag that disagrees with the built APK or the updater will
+      # re-offer an update that is already installed.
       - name: Generate New Version Tag
         id: version
         shell: bash
         run: |
-          BASE_VERSION=$(grep 'versionName = ' app/build.gradle.kts | head -n1 \
-            | sed -E 's/.*"([^"]+)".*/\1/')
-          MAJOR=$(echo "$BASE_VERSION" | cut -d. -f1)
-          MINOR=$(echo "$BASE_VERSION" | cut -d. -f2)
-          PATCH="${{ github.run_number }}"
-
-          VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          chmod +x ./gradlew
+          OUT=$(./gradlew -q :app:printVersion | awk 'NF==2' | tail -n1)
+          VERSION=$(echo "$OUT" | awk '{print $1}')
+          VERSION_CODE=$(echo "$OUT" | awk '{print $2}')
+          if [ -z "$VERSION" ] || [ -z "$VERSION_CODE" ]; then
+            echo "::error::Could not read version from :app:printVersion"
+            exit 1
+          fi
           TAG="v${VERSION}"
-          VERSION_CODE=$((100 + github.run_number))
-
-          sed -i -E "s/versionCode = [0-9]+/versionCode = ${VERSION_CODE}/" app/build.gradle.kts
-          sed -i -E "s/versionName = \"[^\"]+\"/versionName = \"${VERSION}\"/" app/build.gradle.kts
-          grep -E 'version(Code|Name) =' app/build.gradle.kts | head -n2
 
           echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
           echo "TAG=$TAG" >> "$GITHUB_OUTPUT"

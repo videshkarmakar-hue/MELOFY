@@ -3,6 +3,7 @@ package com.videshkarmakar.melofy.data.update
 import android.content.Context
 import android.os.Build
 import com.videshkarmakar.melofy.BuildConfig
+import com.videshkarmakar.melofy.diagnostics.AppLog
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -44,6 +45,22 @@ class AppUpdateRepository @Inject constructor(
             .readTimeout(60, TimeUnit.SECONDS)
             .build()
 
+    /** SHA-256 of the installed base APK; null when it cannot be read. */
+    private val installedApkDigest: String? by lazy {
+        runCatching {
+            val digest = MessageDigest.getInstance("SHA-256")
+            File(context.applicationInfo.sourceDir).inputStream().use { input ->
+                val buffer = ByteArray(64 * 1024)
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    digest.update(buffer, 0, read)
+                }
+            }
+            digest.digest().joinToString("") { "%02x".format(it) }
+        }.onFailure { AppLog.w(TAG, "Installed APK digest failed", it) }.getOrNull()
+    }
+
     val currentVersionName: String get() = BuildConfig.VERSION_NAME
 
     @Suppress("DEPRECATION")
@@ -84,7 +101,20 @@ class AppUpdateRepository @Inject constructor(
                 sdkInt = Build.VERSION.SDK_INT,
             )
         }
-        if (update == null) UpdateCheckOutcome.UpToDate else UpdateCheckOutcome.Available(update)
+        if (update == null || isUpdateInstalled(update)) UpdateCheckOutcome.UpToDate
+        else UpdateCheckOutcome.Available(update)
+    }
+
+    /**
+     * True when [update] is not newer than the installed app or its APK is
+     * the installed APK itself. Hashing runs off the calling dispatcher
+     * because the APK is large.
+     */
+    suspend fun isUpdateInstalled(update: AvailableUpdate): Boolean {
+        if (compareVersions(update.versionName, currentVersionName) <= 0) return true
+        val digest = update.apkAsset?.digest ?: return false
+        val installed = withContext(Dispatchers.IO) { installedApkDigest } ?: return false
+        return normalizeSha256(digest) == normalizeSha256(installed)
     }
 
     /** Directory holding downloaded update APKs (app-specific external storage). */
@@ -190,6 +220,7 @@ class AppUpdateRepository @Inject constructor(
     }
 
     companion object {
+        const val TAG = "AppUpdate"
         const val GITHUB_REPO = "videshkarmakar-hue/MELOFY"
         const val RELEASES_API_URL = "https://api.github.com/repos/$GITHUB_REPO/releases?per_page=20"
     }

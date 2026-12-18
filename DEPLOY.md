@@ -29,9 +29,11 @@ Also present, not part of shipping: `release-assets.yml` (artifact-only builds o
   auto lane; users on `release.yml` stay there.
 - **Never hand a `release.yml` APK to someone who installed an auto debug build**
   (or the reverse). They must uninstall first, which wipes app data.
-- `versionCode` is derived **per lane** (`100 + run_number` auto,
-  `1000 + run_number` release). It increases within a lane and is meaningless
-  across lanes.
+- `versionCode`/`versionName` are **derived from git in `app/build.gradle.kts`**
+  (`versionCode = 100 + commit count`, `versionName = 2.0.<commit count>`).
+  They increase with every commit, so local builds, the auto lane and the
+  signed lane all agree on the version for a given commit. Do not hand-edit
+  them and do not re-stamp them in a workflow.
 
 ---
 
@@ -122,30 +124,41 @@ aapt dump badging app/build/outputs/apk/release/app-release.apk | head -1
 
 ## 5. Versioning — the part that breaks updates
 
-`app/build.gradle.kts` holds the source of truth:
+`app/build.gradle.kts` derives the version from git — there is nothing to edit:
 
 ```kotlin
-versionCode = 41
-versionName = "2.0.0.0"
+versionCode = 100 + <git rev-list --count HEAD>   // 100 + commit count
+versionName = "2.0.<git rev-list --count HEAD>"   // e.g. 2.0.87
 ```
 
-Both workflows **stamp the APK before building**, because a release whose APK
-still says `2.0.0.0` would be re-offered forever to a user who already installed it:
+Every commit therefore produces a new version, and `:app:printVersion` prints
+the pair (`2.0.87 187`) for workflows. `-PversionName=... -PversionCode=...`
+override it for a one-off local build.
 
-- `melofy-release.yml` — `versionName` = `<major>.<minor>.<run_number>` taken from
-  `build.gradle.kts` major/minor, `versionCode` = `100 + run_number`. Tags are
-  `v<version>`.
-- `release.yml` — `versionName` = the `tag_name` input with a leading `v` stripped,
-  `versionCode` = `1000 + run_number`.
+Why this matters: the updater compares the **release tag** against the
+**installed APK's `versionName`**, and installing refuses an APK whose
+`versionCode` is not strictly greater. If a tag is newer than the APK attached
+to it (v2.0.0.1 once shipped the 2.0.0.0 debug binary), the app re-offers that
+same update on every launch after installing it. Therefore:
+
+- `melofy-release.yml` tags `v<version>` read from `:app:printVersion` — the
+  tag always equals the built APK's version. It refuses to run if the version
+  cannot be read.
+- `release.yml` **fails** if the `tag_name` input does not equal the version
+  compiled into that commit (`v2.0.87` for commit count 87). Pass the full tag
+  including the leading `v`.
+- An extra safety net in the app: a release whose APK SHA-256 equals the
+  installed APK's SHA-256 (or whose version is not newer) is treated as up to
+  date and never prompted.
 
 Rules:
 
-1. **Bump `versionCode` whenever you publish**, or the updater rejects the APK
-   (`Downloaded APK is not newer than the installed app`).
+1. **Never hand-edit a version or publish a release manually with a tag that
+   was not created for that commit.** The version comes from the commit.
 2. **Never publish a release older than the installed `versionName`.** Tags below
-   `2.0.0.0` (the old `v1.0.x` scheme) are invisible to every current install.
-3. **Enter `release.yml`'s tag without the `v`** (`2.0.12`, not `v2.0.12`), or the
-   asset is named `MELOFY-vv2.0.12-universal.apk`.
+   the installed version are invisible to that install.
+3. Release assets come from the auto workflow's tag; `release.yml` takes the
+   same `v<version>` tag.
 4. Releases are compared component-wise, zero-padded: `2.0.12` > `2.0.0.0`,
    `2.1.0` > `2.0.99`.
 
@@ -165,7 +178,10 @@ and `/latest` ignores them. Checks run:
 - on demand from Settings → App Update.
 
 **What counts as an update.** A release that is not a draft, has a `tag_name`, and
-compares newer than `BuildConfig.VERSION_NAME`. Prereleases are eligible.
+compares newer than `BuildConfig.VERSION_NAME`. Prereleases are eligible. A
+release whose attached APK has the same SHA-256 as the installed APK is treated
+as **up to date** even if its tag is newer (the installed binary cannot change);
+a tag installed successfully is also remembered so its cached prompt is dropped.
 
 **Which APK is picked** (`selectApkAsset`). The asset name decides — nothing else:
 
@@ -199,17 +215,19 @@ necessity, and they reappear on the next launch.
 
 ### Auto lane (every push)
 
-Nothing to do. Push to `main`; `melofy-release.yml` builds a debug APK, tags
-`v<major>.<minor>.<run_number>`, publishes a prerelease. Installs on the auto lane
+Nothing to do. Push to `main`; `melofy-release.yml` reads the git-derived
+version, builds a debug APK whose compiled `versionName` equals the tag
+`v2.0.<commit count>`, and publishes a prerelease. Installs on the auto lane
 see the update within one app open (or 6 hours in the background).
 
 ### Signed lane (what real users install)
 
-1. Bump `versionCode` in `app/build.gradle.kts` if you are not relying on
-   `run_number`, and confirm the major/minor you want.
+1. Push your change to `main` first so the automatic workflow creates the
+   version tag `v2.0.<commit count>` for that commit.
 2. Actions → **Publish Selected Release** → Run workflow:
-   - `tag_name`: `2.0.12` (no `v`)
-   - `release_name`: `MELOFY 2.0.12`
+   - `tag_name`: the full tag including `v`, e.g. `v2.0.87` (must match the
+     commit's derived version or the workflow fails before building)
+   - `release_name`: `MELOFY 2.0.87`
    - `release_notes`: changelog
 3. The workflow builds 7 APKs, verifies every signature against
    `EXPECTED_CERT_SHA256`, writes `SHA256SUMS.txt`, and publishes the release.
@@ -251,7 +269,7 @@ adb install -r app-debug.apk
 | App says up to date, release exists | tag not newer than `versionName`, or release is a draft | publish with a higher version; un-draft |
 | "Direct download unavailable" | release has no APK matching the installed variant (e.g. wear/tv only) | attach the universal APK |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | APK signed by a different key than the installed app | ship the APK from the same lane, or uninstall (data loss) |
-| Prompt returns after updating | APK's `versionCode` did not increase | bump `versionCode`; the stamp step must run before `assemble` |
+| Prompt returns after updating | tag is newer than the APK attached to it, or the APK's `versionCode` did not increase | publish from the commit's derived version (`:app:printVersion`); the tag must equal the APK's compiled `versionName` |
 | `APK digest mismatch` | truncated/edited download | re-publish the asset; check the file on the CDN |
 | Download stalls at 0% | no network, or GitHub rate limit (60 req/h unauthenticated) | retry later; the 6-hour worker self-heals |
 | Release build fails: "No release signing key found" | secrets missing | add `SIGNING_KEY` + passwords, or build debug |

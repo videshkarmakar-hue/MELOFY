@@ -25,6 +25,29 @@ plugins {
     alias(libs.plugins.sentry)
 }
 
+// Version is derived from git, never hand-edited. The commit count is
+// monotonic, so every commit (and every push built by the release workflow)
+// gets a new versionName/versionCode. A published release whose tag and APK
+// disagree is what made the updater re-offer an already-installed APK
+// (v2.0.0.1 shipped a 2.0.0.0 build), so the workflows read the version
+// from here instead of stamping their own.
+val autoCommitCount: Int = runCatching {
+    providers.exec {
+        commandLine("git", "rev-list", "--count", "HEAD")
+    }.standardOutput.asText.get().trim().toInt()
+}.getOrDefault(0)
+
+val appVersionName: String =
+    (findProperty("versionName") as? String)?.takeIf { it.isNotBlank() } ?: "2.0.$autoCommitCount"
+val appVersionCode: Int =
+    (findProperty("versionCode") as? String)?.toIntOrNull() ?: (100 + autoCommitCount)
+
+tasks.register("printVersion") {
+    val name = appVersionName
+    val code = appVersionCode
+    doLast { println("$name $code") }
+}
+
 var nativeVaultCertPrefix = "PLACEHOLDER_REPLACE_WITH_YOUR_CERT_SHA256"
 var nativeVaultSecret = ""
 
@@ -256,8 +279,8 @@ android {
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29
         targetSdk = 35
-        versionCode = 41
-        versionName = "2.0.0.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->

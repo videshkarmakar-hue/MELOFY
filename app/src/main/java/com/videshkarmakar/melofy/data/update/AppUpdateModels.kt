@@ -91,6 +91,41 @@ internal fun parseReleases(json: String): List<GithubRelease> {
     }.filter { it.tagName.isNotBlank() }
 }
 
+/** Bare lowercase hex of a GitHub `sha256:<hex>` asset digest, or null. */
+internal fun normalizeSha256(digest: String?): String? =
+    digest?.trim()
+        ?.removePrefix("sha256:")
+        ?.removePrefix("SHA256:")
+        ?.lowercase()
+        ?.takeIf { it.isNotBlank() }
+
+/**
+ * True when [update]'s APK is byte-identical to the installed APK, so
+ * installing it cannot change the app's version. A release can be tagged
+ * newer while attaching an already-built APK (v2.0.0.1 shipped the 2.0.0.0
+ * debug build); without this check the updater offers that same download on
+ * every launch forever.
+ */
+internal fun isAlreadyInstalled(update: AvailableUpdate, installedApkDigest: String?): Boolean {
+    val installed = normalizeSha256(installedApkDigest) ?: return false
+    val asset = normalizeSha256(update.apkAsset?.digest) ?: return false
+    return installed == asset
+}
+
+/**
+ * Release body without GitHub URLs or markdown emphasis: the update prompt
+ * never sends users to GitHub, so the changelog must not advertise it.
+ */
+internal fun cleanReleaseNotes(body: String, maxChars: Int = 600): String =
+    body.lineSequence()
+        .map { it.trim() }
+        .filterNot { it.contains("github.com", ignoreCase = true) }
+        .map { it.replace("**", "").replace("__", "").replace("`", "").trim() }
+        .joinToString("\n")
+        .replace(Regex("\\n{3,}"), "\n\n")
+        .trim()
+        .take(maxChars)
+
 /**
  * Splits a version into numeric components: `v2.0.87` -> [2, 0, 87],
  * `2.0.0.0` -> [2, 0, 0, 0]. Non-numeric suffixes (`-beta1`) contribute

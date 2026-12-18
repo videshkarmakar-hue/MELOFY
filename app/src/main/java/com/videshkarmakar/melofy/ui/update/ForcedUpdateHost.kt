@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.videshkarmakar.melofy.R
 import com.videshkarmakar.melofy.data.update.AppUpdateInstaller
 import com.videshkarmakar.melofy.data.update.AppUpdateUiState
+import com.videshkarmakar.melofy.data.update.cleanReleaseNotes
 
 /**
  * Global, non-dismissible update prompt.
@@ -92,11 +93,11 @@ fun ForcedUpdateHost(enabled: Boolean = true) {
                                     update.versionName,
                                 ),
                             )
-                            val notes = update.release.body.trim()
+                            val notes = cleanReleaseNotes(update.release.body)
                             if (notes.isNotBlank()) {
                                 Spacer(Modifier.height(12.dp))
                                 Text(
-                                    text = notes.take(MAX_NOTES_CHARS),
+                                    text = notes,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -234,5 +235,3 @@ fun ForcedUpdateHost(enabled: Boolean = true) {
         else -> Unit
     }
 }
-
-private const val MAX_NOTES_CHARS = 600

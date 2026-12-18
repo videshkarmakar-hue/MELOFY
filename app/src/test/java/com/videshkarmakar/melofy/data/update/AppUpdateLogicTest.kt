@@ -203,4 +203,61 @@ class AppUpdateLogicTest {
 
         assertThat(update).isNull()
     }
+
+    // -- Already-installed APK guard ----------------------------------------
+
+    private fun available(tag: String, digest: String?) = AvailableUpdate(
+        release = GithubRelease(
+            tagName = "v$tag",
+            name = "MELOFY $tag",
+            body = "",
+            publishedAt = "2026-12-18T10:00:00Z",
+            isDraft = false,
+            isPrerelease = false,
+            htmlUrl = "",
+            assets = emptyList(),
+        ),
+        apkAsset = ReleaseAsset(
+            name = "app-debug.apk",
+            downloadUrl = "https://example.invalid/app-debug.apk",
+            sizeBytes = 10L,
+            digest = digest,
+        ),
+    )
+
+    @Test
+    fun `newer tag with the installed apk bytes is treated as installed`() {
+        // Release v2.0.0.1 shipped the 2.0.0.0 debug APK: installing it cannot
+        // change the app version, so it must never prompt.
+        val update = available("2.0.0.1", "sha256:C8792701D732F043D9E586F4E9CC593F120C65DC4273341EB672C45DC8CC57C2")
+        assertThat(
+            isAlreadyInstalled(
+                update,
+                installedApkDigest = "c8792701d732f043d9e586f4e9cc593f120c65dc4273341eb672c45dc8cc57c2",
+            ),
+        ).isTrue()
+    }
+
+    @Test
+    fun `newer tag with a different apk digest is a real update`() {
+        val update = available("2.0.11", "sha256:aaaa")
+        assertThat(isAlreadyInstalled(update, installedApkDigest = "bbbb")).isFalse()
+    }
+
+    @Test
+    fun `missing digest cannot claim the update is installed`() {
+        assertThat(isAlreadyInstalled(available("2.0.11", null), "bbbb")).isFalse()
+        assertThat(isAlreadyInstalled(available("2.0.11", "sha256:aaaa"), null)).isFalse()
+    }
+
+    @Test
+    fun `release notes drop github links and markdown emphasis`() {
+        val notes = cleanReleaseNotes(
+            "**Full Changelog**: https://github.com/videshkarmakar-hue/MELOFY/commits/v2.0.0.1\n\n**Fixes**\n- Updater loop",
+        )
+        assertThat(notes).doesNotContain("github.com")
+        assertThat(notes).doesNotContain("**")
+        assertThat(notes).contains("Fixes")
+        assertThat(notes).contains("Updater loop")
+    }
 }

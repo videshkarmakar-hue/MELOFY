@@ -222,6 +222,15 @@ class AppUpdateManager @Inject constructor(
 
     /** Called by the install receiver on success; cache is cleared. */
     fun onInstallSucceeded() {
+        // The system kills this process right after install: remember the
+        // installed tag synchronously so a release whose asset has no digest
+        // is not offered again from the stale cache.
+        val installed = pendingUpdate
+        if (installed != null) {
+            preferences.edit()
+                .putString(KEY_INSTALLED_TAG, installed.release.tagName)
+                .commit()
+        }
         clearCachedUpdate(markChecked = true)
         pendingUpdate = null
         _state.value = AppUpdateUiState.Idle
@@ -294,9 +303,10 @@ class AppUpdateManager @Inject constructor(
             .apply()
     }
 
-    private fun loadCachedUpdate(): AvailableUpdate? {
+    private suspend fun loadCachedUpdate(): AvailableUpdate? {
         val prefs = preferences
         val tag = prefs.getString(KEY_TAG, null)?.takeIf { it.isNotBlank() } ?: return null
+        if (tag == prefs.getString(KEY_INSTALLED_TAG, null)) return null
         val version = tag.removePrefix("v").removePrefix("V")
         if (compareVersions(version, currentVersionName) <= 0) return null
         val apkUrl = prefs.getString(KEY_APK_URL, "").orEmpty()
@@ -322,7 +332,10 @@ class AppUpdateManager @Inject constructor(
             },
         )
         val asset = release.assets.firstOrNull()
-        return AvailableUpdate(release, asset)
+        val cached = AvailableUpdate(release, asset)
+        // Cached releases predate a fix build too: ignore any whose APK is
+        // the installed APK (older releases stored the same debug binary).
+        return if (repository.isUpdateInstalled(cached)) null else cached
     }
 
     private fun clearCachedUpdate(markChecked: Boolean) {
@@ -350,5 +363,6 @@ class AppUpdateManager @Inject constructor(
         const val KEY_APK_URL = "apk_url"
         const val KEY_APK_SIZE = "apk_size"
         const val KEY_APK_DIGEST = "apk_digest"
+        const val KEY_INSTALLED_TAG = "installed_tag"
     }
 }
