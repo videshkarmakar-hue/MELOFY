@@ -1630,6 +1630,14 @@
     <string name="credits_creation">A creation by Videsh Karmakar</string>
     <string name="credits_copyright">© 2026 Videsh Karmakar. All Rights Reserved.</string>
     <string name="credits_thanks">Thank you for being a part of this journey.</string>
+    <string name="credit_popup_message">Thank you for being a part of this journey. Your support motivates me to do even better!</string>
+    <string name="credit_popup_connect">Connect Me</string>
+    <string name="credit_popup_close">Close</string>
+    <string name="credit_link_website">Website</string>
+    <string name="credit_link_spotify">Spotify</string>
+    <string name="credit_link_instagram">Instagram</string>
+    <string name="credit_link_youtube">YouTube</string>
+    <string name="credit_link_facebook">Facebook</string>
 
     <!-- App update -->
     <string name="settings_section_app_update">App Update</string>

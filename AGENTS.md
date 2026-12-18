@@ -3,10 +3,35 @@
 Rules for every agent working in this repo. Read this before touching code.
 For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 
+## VERSION SYNC — PROMINENT AGENT RULE (every create / update / build / release)
+
+- **Source of truth:** `app/build.gradle.kts` derives the version from git —
+  `versionName = 2.0.<commit count>`, `versionCode = 100 + <commit count>`
+  (`git rev-list --count HEAD`). Same commit ⇒ same version on every machine
+  and in CI; new commit ⇒ new version automatically. **Never hand-edit,
+  sed-stamp, or reuse a version.**
+- **Dedicated agent:** `.opencode/agents/melofy-version-guard.md`
+  (`melofy-version-guard`, mode `all`) — invoke it before any build, commit,
+  tag, or release work, and run its checklist.
+- **Before building:** the change must be committed (a dirty tree builds with
+  the previous commit's version) and CI checkouts must use `fetch-depth: 0`
+  (shallow = count 1 = wrong version). Read the version only via
+  `./gradlew -q :app:printVersion`.
+- **Tag == APK:** a release tag must equal `v<versionName>` compiled into its
+  APK, verified with `aapt dump badging`. A newer tag on an older APK
+  (v2.0.0.1 shipped 2.0.0.0) loops the forced updater forever.
+- **Every lane** (`melofy-release.yml`, `release.yml`, `build.yml`,
+  `release-assets.yml`) reads `:app:printVersion`. Guard:
+  `grep -rn "versionName = \|run_number" .github/workflows` must show no
+  manual version stamping.
+- **Report** versionName + versionCode + commit count + tag + APK SHA-256 in
+  every build/release summary, and state what was not verified.
+
 ## 0. App overview
 
-LastWave is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.lastwave.app`, version `5.2.1` / code `33`). Alongside YouTube
+MELOFY is a native Android YouTube Music client written in Kotlin and Jetpack
+Compose (`com.videshkarmakar.melofy`; version is derived from git in
+`app/build.gradle.kts` — see VERSION SYNC above). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen

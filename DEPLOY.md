@@ -147,6 +147,9 @@ same update on every launch after installing it. Therefore:
 - `release.yml` **fails** if the `tag_name` input does not equal the version
   compiled into that commit (`v2.0.87` for commit count 87). Pass the full tag
   including the leading `v`.
+- `build.yml` and `release-assets.yml` read the same `:app:printVersion` pair
+  for artifact names and badging verification; their checkouts use
+  `fetch-depth: 0` so the commit count is real.
 - An extra safety net in the app: a release whose APK SHA-256 equals the
   installed APK's SHA-256 (or whose version is not newer) is treated as up to
   date and never prompted.

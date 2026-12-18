@@ -46,6 +46,7 @@ import com.videshkarmakar.melofy.ui.common.ExpressiveMotion
 import com.videshkarmakar.melofy.ui.genres.GenreExplorer
 import com.videshkarmakar.melofy.ui.onboarding.GreetingScreen
 import com.videshkarmakar.melofy.ui.update.ForcedUpdateHost
+import com.videshkarmakar.melofy.ui.credit.DeveloperCreditHost
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -227,6 +228,11 @@ fun MELOFYNavHost(
         // the launch gate itself; the check still runs and the prompt
         // appears as soon as the shell (or any pushed screen) is shown.
         ForcedUpdateHost(
+            enabled = currentRoute != Screen.Splash.route && currentRoute != Screen.Login.route,
+        )
+        // Developer Credit: mounted under the forced update host so an update
+        // prompt always wins. Timing/eligibility live in its manager.
+        DeveloperCreditHost(
             enabled = currentRoute != Screen.Splash.route && currentRoute != Screen.Login.route,
         )
     }
