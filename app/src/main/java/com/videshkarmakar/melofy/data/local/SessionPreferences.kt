@@ -42,7 +42,9 @@ class SessionPreferences @Inject constructor(
         val SESSION_KEY = stringPreferencesKey("lw_sessionkey")
         val USERNAME = stringPreferencesKey("lw_username")
         val GUEST_MODE = booleanPreferencesKey("lw_guest_mode")
-        val GREETING_SEEN = booleanPreferencesKey("lw_greeting_seen")
+        // v2 key: the splash artwork changed (orbital emblem), so installs that
+        // saw the old greeting get the new splash exactly once after updating.
+        val GREETING_SEEN = booleanPreferencesKey("lw_greeting_seen_v2")
     }
 
     val session: StateFlow<SessionData> = dataStore.data
@@ -90,9 +92,9 @@ class SessionPreferences @Inject constructor(
     val isGuestMode: Boolean get() = guestMode.value
 
     /**
-     * The first-run "Thank You" greeting is shown once, before the app opens.
+     * The first-run animated splash is shown once, before the app opens.
      * `null` means DataStore has not loaded yet, so a returning user never sees
-     * the greeting flash while the launch gate is still resolving.
+     * the splash flash while the launch gate is still resolving.
      */
     val greetingSeen: StateFlow<Boolean?> = dataStore.data
         .recoverPreferences("SessionPreferences.greetingSeen")

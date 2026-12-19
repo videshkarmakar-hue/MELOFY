@@ -1571,14 +1571,9 @@
     <string name="settings_crash_reporting_sub">Send crash and error reports to Sentry to help fix bugs</string>
 
     <!-- First-run greeting -->
-    <string name="greeting_step">Step 2 of 2</string>
-    <string name="greeting_title">Thank You for Being With Us!</string>
-    <string name="greeting_body_first">Thank you for choosing our application and being a valuable part of our journey. Your support, trust, and encouragement mean everything to us.</string>
-    <string name="greeting_body_second">We sincerely appreciate your time and hope you enjoy every moment of using our app. We will continue working hard to bring you a better, smoother, and more enjoyable experience.</string>
-    <string name="greeting_signoff">With gratitude &amp; appreciation,</string>
-    <string name="greeting_signature">— Videsh Karmakar</string>
-    <string name="greeting_continue">Continue</string>
-    <string name="greeting_hero_description">Videsh Karmakar</string>
+    <string name="greeting_headline_first">Endless Music</string>
+    <string name="greeting_headline_second">Starts Here</string>
+    <string name="greeting_continue">Get Started</string>
 
     <!-- Developer credits -->
     <string name="credits_title">Developer Credits</string>
