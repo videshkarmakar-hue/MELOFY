@@ -221,13 +221,23 @@ fun ForcedUpdateHost(enabled: Boolean = true) {
                 title = { Text(stringResource(R.string.app_update_error_title)) },
                 text = { Text(current.message) },
                 confirmButton = {
-                    Button(onClick = { viewModel.retry(context) }) {
-                        Text(stringResource(R.string.app_update_retry))
+                    Button(onClick = {
+                        if (current.retryable) viewModel.retry(context)
+                        else viewModel.dismissMessage()
+                    }) {
+                        Text(
+                            stringResource(
+                                if (current.retryable) R.string.app_update_retry
+                                else R.string.app_update_close,
+                            ),
+                        )
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { viewModel.dismissMessage() }) {
-                        Text(stringResource(R.string.app_update_close))
+                    if (current.retryable) {
+                        TextButton(onClick = { viewModel.dismissMessage() }) {
+                            Text(stringResource(R.string.app_update_close))
+                        }
                     }
                 },
             )

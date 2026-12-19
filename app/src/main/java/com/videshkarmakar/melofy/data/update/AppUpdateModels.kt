@@ -112,6 +112,21 @@ internal fun isAlreadyInstalled(update: AvailableUpdate, installedApkDigest: Str
     return installed == asset
 }
 
+/** True when PackageInstaller rejected an update because its signing key differs. */
+internal fun isSignatureMismatchMessage(message: String?): Boolean {
+    val text = message?.trim().orEmpty()
+    if (text.isEmpty()) return false
+    return text.contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE", ignoreCase = true) ||
+        text.contains("INSTALL_FAILED_SHARED_USER_INCOMPATIBLE", ignoreCase = true) ||
+        text.contains("signature", ignoreCase = true) &&
+        (text.contains("do not match", ignoreCase = true) ||
+            text.contains("mismatch", ignoreCase = true))
+}
+
+/** True when [update]'s release was already skipped for an incompatible signature. */
+internal fun isBlockedUpdate(update: AvailableUpdate, blockedTag: String?): Boolean =
+    !blockedTag.isNullOrBlank() && update.release.tagName == blockedTag
+
 /**
  * Release body without GitHub URLs or markdown emphasis: the update prompt
  * never sends users to GitHub, so the changelog must not advertise it.

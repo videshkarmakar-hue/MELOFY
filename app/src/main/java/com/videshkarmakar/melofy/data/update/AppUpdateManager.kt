@@ -29,7 +29,11 @@ sealed interface AppUpdateUiState {
     data class PermissionRequired(val update: AvailableUpdate) : AppUpdateUiState
 
     /** Dismissible failure; [update] is the retry target when one exists. */
-    data class Failed(val message: String, val update: AvailableUpdate?) : AppUpdateUiState
+    data class Failed(
+        val message: String,
+        val update: AvailableUpdate?,
+        val retryable: Boolean = true,
+    ) : AppUpdateUiState
 }
 
 /**
@@ -107,13 +111,24 @@ class AppUpdateManager @Inject constructor(
                     true
                 }
                 is UpdateCheckOutcome.Available -> {
-                    saveCachedUpdate(outcome.update)
-                    pendingUpdate = outcome.update
-                    if (previous !is AppUpdateUiState.Available &&
-                        previous !is AppUpdateUiState.Downloading &&
-                        previous !is AppUpdateUiState.PermissionRequired
-                    ) {
-                        _state.value = AppUpdateUiState.Available(outcome.update)
+                    if (isBlocked(outcome.update)) {
+                        clearCachedUpdate(markChecked = true)
+                        pendingUpdate = null
+                        if (previous !is AppUpdateUiState.Downloading &&
+                            previous !is AppUpdateUiState.Installing &&
+                            previous !is AppUpdateUiState.PermissionRequired
+                        ) {
+                            _state.value = AppUpdateUiState.UpToDate(currentVersionName)
+                        }
+                    } else {
+                        saveCachedUpdate(outcome.update)
+                        pendingUpdate = outcome.update
+                        if (previous !is AppUpdateUiState.Available &&
+                            previous !is AppUpdateUiState.Downloading &&
+                            previous !is AppUpdateUiState.PermissionRequired
+                        ) {
+                            _state.value = AppUpdateUiState.Available(outcome.update)
+                        }
                     }
                     true
                 }
@@ -167,12 +182,7 @@ class AppUpdateManager @Inject constructor(
         val appContext = clickContext.applicationContext
         downloadJob = applicationScope.launch {
             try {
-                val existing = repository.downloadedApkFor(update)
-                val file = if (existing != null &&
-                    (asset.sizeBytes <= 0L || existing.length() == asset.sizeBytes)
-                ) {
-                    existing
-                } else {
+                val file = repository.existingVerifiedApk(update) ?: run {
                     _state.value = AppUpdateUiState.Downloading(update, 0f)
                     repository.downloadApk(asset) { fraction ->
                         _state.value = AppUpdateUiState.Downloading(update, fraction)
@@ -189,6 +199,16 @@ class AppUpdateManager @Inject constructor(
             } catch (error: CancellationException) {
                 _state.value = AppUpdateUiState.Available(update)
                 throw error
+            } catch (error: UpdateSigningMismatchException) {
+                AppLog.w(TAG, "Update rejected: signer differs from installed app", error)
+                blockUpdate(update)
+                clearCachedUpdate(markChecked = true)
+                pendingUpdate = null
+                _state.value = AppUpdateUiState.Failed(
+                    message = appContext.getString(R.string.app_update_error_signature),
+                    update = null,
+                    retryable = false,
+                )
             } catch (error: Exception) {
                 AppLog.w(TAG, "Update download/install failed", error)
                 _state.value = AppUpdateUiState.Failed(
@@ -239,6 +259,19 @@ class AppUpdateManager @Inject constructor(
     /** Called by the install receiver on failure; retry stays possible. */
     fun onInstallFailed(systemMessage: String?) {
         AppLog.w(TAG, "Install failed: $systemMessage")
+        if (isSignatureMismatchMessage(systemMessage)) {
+            val update = pendingUpdate
+            blockUpdate(update)
+            update?.let { repository.downloadedApkFor(it)?.delete() }
+            clearCachedUpdate(markChecked = true)
+            pendingUpdate = null
+            _state.value = AppUpdateUiState.Failed(
+                message = context.getString(R.string.app_update_error_signature),
+                update = null,
+                retryable = false,
+            )
+            return
+        }
         _state.value = AppUpdateUiState.Failed(
             message = systemMessage?.takeIf { it.isNotBlank() }
                 ?: context.getString(R.string.app_update_error_install),
@@ -262,9 +295,15 @@ class AppUpdateManager @Inject constructor(
                     _state.value = AppUpdateUiState.UpToDate(currentVersionName)
                 }
                 is UpdateCheckOutcome.Available -> {
-                    saveCachedUpdate(outcome.update)
-                    pendingUpdate = outcome.update
-                    _state.value = AppUpdateUiState.Available(outcome.update)
+                    if (isBlocked(outcome.update)) {
+                        clearCachedUpdate(markChecked = true)
+                        pendingUpdate = null
+                        _state.value = AppUpdateUiState.UpToDate(currentVersionName)
+                    } else {
+                        saveCachedUpdate(outcome.update)
+                        pendingUpdate = outcome.update
+                        _state.value = AppUpdateUiState.Available(outcome.update)
+                    }
                 }
             }
         } catch (error: CancellationException) {
@@ -333,10 +372,20 @@ class AppUpdateManager @Inject constructor(
         )
         val asset = release.assets.firstOrNull()
         val cached = AvailableUpdate(release, asset)
+        if (isBlocked(cached)) return null
         // Cached releases predate a fix build too: ignore any whose APK is
         // the installed APK (older releases stored the same debug binary).
         return if (repository.isUpdateInstalled(cached)) null else cached
     }
+
+    private fun blockUpdate(update: AvailableUpdate?) {
+        val tag = update?.release?.tagName?.takeIf { it.isNotBlank() } ?: return
+        preferences.edit().putString(KEY_BLOCKED_TAG, tag).apply()
+        AppLog.w(TAG, "Skipping update $tag: signing key differs from installed app")
+    }
+
+    private fun isBlocked(update: AvailableUpdate): Boolean =
+        isBlockedUpdate(update, preferences.getString(KEY_BLOCKED_TAG, null))
 
     private fun clearCachedUpdate(markChecked: Boolean) {
         val edit = preferences.edit()
@@ -364,5 +413,6 @@ class AppUpdateManager @Inject constructor(
         const val KEY_APK_SIZE = "apk_size"
         const val KEY_APK_DIGEST = "apk_digest"
         const val KEY_INSTALLED_TAG = "installed_tag"
+        const val KEY_BLOCKED_TAG = "blocked_tag"
     }
 }

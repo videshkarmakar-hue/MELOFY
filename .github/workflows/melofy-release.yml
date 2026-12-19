@@ -24,6 +24,20 @@ jobs:
     name: Clean Build & Publish MELOFY APK
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      # Stable MELOFY signing key (base64 of the keystore whose certificate
+      # matches existing installs). Without these the debug APK would use the
+      # runner's random debug key and every update would fail with
+      # INSTALL_FAILED_UPDATE_INCOMPATIBLE.
+      SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+      RELEASE_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+      KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+      RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      RELEASE_KEY_ALIAS: ${{ secrets.ALIAS }}
+      ALIAS: ${{ secrets.ALIAS }}
+      RELEASE_CERT_SHA256: ${{ secrets.RELEASE_CERT_SHA256 }}
+      EXPECTED_SIGNER_SHA256: bb7289d4e02a58ce297c95b7b763a809186820f673866b55810c677acf5d0bc1
 
     steps:
       # 1. Get latest source code and version tags
@@ -115,6 +129,20 @@ jobs:
           "$AAPT" dump badging "release/MELOFY-debug-${VERSION}.apk" | head -n1
           "$AAPT" dump badging "release/MELOFY-debug-${VERSION}.apk" \
             | grep -F "versionCode='${VERSION_CODE}' versionName='${VERSION}'"
+
+      # 7c. Refuse to publish an APK signed by a different key than the
+      # installed app. Tag + version checks alone cannot see this, and a
+      # signature mismatch makes in-app updates loop forever.
+      - name: Verify APK signer matches installed lane
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.VERSION }}
+        run: |
+          APKSIGNER=$(find "${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n1)/apksigner
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --print-certs "release/MELOFY-debug-${VERSION}.apk" \
+            | tee /tmp/apksigner-certs.txt
+          grep -F "SHA-256 digest: ${EXPECTED_SIGNER_SHA256}" /tmp/apksigner-certs.txt
 
       # 8. Publish GitHub Release
       - name: Publish MELOFY GitHub Release

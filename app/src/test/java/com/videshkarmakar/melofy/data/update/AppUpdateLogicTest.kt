@@ -251,6 +251,28 @@ class AppUpdateLogicTest {
     }
 
     @Test
+    fun `signature mismatch system message is recognised`() {
+        assertThat(
+            isSignatureMismatchMessage(
+                "INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.videshkarmakar.melofy signatures do not match newer version; ignoring!",
+            ),
+        ).isTrue()
+        assertThat(isSignatureMismatchMessage("signature mismatch")).isTrue()
+        assertThat(isSignatureMismatchMessage("INSTALL_FAILED_INSUFFICIENT_STORAGE")).isFalse()
+        assertThat(isSignatureMismatchMessage(null)).isFalse()
+        assertThat(isSignatureMismatchMessage(" ")).isFalse()
+    }
+
+    @Test
+    fun `blocked release tag is skipped while future tags stay eligible`() {
+        val blocked = available("2.0.13", "sha256:aaaa")
+        val next = available("2.0.14", "sha256:bbbb")
+        assertThat(isBlockedUpdate(blocked, "v2.0.13")).isTrue()
+        assertThat(isBlockedUpdate(next, "v2.0.13")).isFalse()
+        assertThat(isBlockedUpdate(blocked, null)).isFalse()
+    }
+
+    @Test
     fun `release notes drop github links and markdown emphasis`() {
         val notes = cleanReleaseNotes(
             "**Full Changelog**: https://github.com/videshkarmakar-hue/MELOFY/commits/v2.0.0.1\n\n**Fixes**\n- Updater loop",

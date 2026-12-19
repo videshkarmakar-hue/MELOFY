@@ -1,6 +1,8 @@
 package com.videshkarmakar.melofy.data.update
 
 import android.content.Context
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
 import android.os.Build
 import com.videshkarmakar.melofy.BuildConfig
 import com.videshkarmakar.melofy.diagnostics.AppLog
@@ -17,6 +19,11 @@ import java.security.MessageDigest
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
+
+/** Raised when the downloaded APK is signed by a different key than the installed app. */
+class UpdateSigningMismatchException(
+    message: String = "Update APK is signed with a different key than the installed app",
+) : IOException(message)
 
 /** Outcome of checking GitHub for a newer release. */
 sealed interface UpdateCheckOutcome {
@@ -129,6 +136,34 @@ class AppUpdateRepository @Inject constructor(
     }
 
     /**
+     * Returns an already-downloaded APK only after re-checking its size,
+     * digest, package name and signer. A previous failed attempt must never
+     * be retried blindly.
+     */
+    suspend fun existingVerifiedApk(update: AvailableUpdate): File? = withContext(Dispatchers.IO) {
+        val asset = update.apkAsset ?: return@withContext null
+        val file = downloadedApkFor(update) ?: return@withContext null
+        try {
+            if (asset.sizeBytes > 0L && file.length() != asset.sizeBytes) {
+                throw IOException("Cached APK size mismatch")
+            }
+            val expected = normalizeSha256(asset.digest)
+            if (expected != null && sha256Of(file) != expected) {
+                throw IOException("Cached APK digest mismatch")
+            }
+            verifyDownloadedPackage(file)
+            file
+        } catch (error: UpdateSigningMismatchException) {
+            file.delete()
+            throw error
+        } catch (error: Exception) {
+            AppLog.w(TAG, "Discarding cached update APK", error)
+            file.delete()
+            null
+        }
+    }
+
+    /**
      * Downloads [asset] with progress in `[0, 1]`, verifies size/digest and
      * that the package inside really is a newer build of this app, then
      * returns the file ready to install. Throws [IOException] with a
@@ -192,7 +227,12 @@ class AppUpdateRepository @Inject constructor(
             partial.copyTo(target, overwrite = true)
             partial.delete()
         }
-        verifyDownloadedPackage(target)
+        try {
+            verifyDownloadedPackage(target)
+        } catch (error: Exception) {
+            target.delete()
+            throw error
+        }
         target
     }
 
@@ -204,7 +244,8 @@ class AppUpdateRepository @Inject constructor(
      */
     @Suppress("DEPRECATION")
     private fun verifyDownloadedPackage(file: File) {
-        val info = context.packageManager.getPackageArchiveInfo(file.absolutePath, 0)
+        val flags = PackageManager.GET_SIGNING_CERTIFICATES
+        val info = context.packageManager.getPackageArchiveInfo(file.absolutePath, flags)
             ?: throw IOException("Downloaded file is not an APK")
         if (info.packageName != context.packageName) {
             throw IOException("Downloaded APK is for a different app")
@@ -217,6 +258,42 @@ class AppUpdateRepository @Inject constructor(
         if (versionCode <= currentVersionCode) {
             throw IOException("Downloaded APK is not newer than the installed app")
         }
+        val downloadedSigners = signerDigests(info)
+        val installedInfo = context.packageManager.getPackageInfo(context.packageName, flags)
+        val installedSigners = signerDigests(installedInfo)
+        if (downloadedSigners.isNotEmpty() &&
+            installedSigners.isNotEmpty() &&
+            downloadedSigners != installedSigners
+        ) {
+            throw UpdateSigningMismatchException()
+        }
+    }
+
+    private fun signerDigests(info: PackageInfo): Set<String> {
+        val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            info.signingInfo?.apkContentsSigners
+        } else {
+            @Suppress("DEPRECATION")
+            info.signatures
+        }
+        return signatures.orEmpty().map { signature ->
+            MessageDigest.getInstance("SHA-256")
+                .digest(signature.toByteArray())
+                .joinToString("") { "%02x".format(it) }
+        }.toSet()
+    }
+
+    private fun sha256Of(file: File): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
     companion object {

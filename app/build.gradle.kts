@@ -416,6 +416,18 @@ android {
         }
         debug {
             isDebuggable = true
+            // CI publishes debug APKs, and Android only installs an update
+            // signed by the same certificate as the installed app. Without
+            // this the runner's random ~/.android/debug.keystore signs every
+            // release, so in-app updates fail with
+            // INSTALL_FAILED_UPDATE_INCOMPATIBLE. With SIGNING_KEY present
+            // both local and CI debug builds use the same stable key.
+            if (releaseKeystoreFile != null &&
+                releaseKeystoreFile.exists() &&
+                storePasswordProp.isNotBlank()
+            ) {
+                signingConfig = signingConfigs.getByName("release_config")
+            }
         }
     }
 

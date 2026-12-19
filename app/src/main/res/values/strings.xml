@@ -1663,6 +1663,8 @@
     <string name="app_update_error_check">Could not check for updates. Check your connection and try again.</string>
     <string name="app_update_error_download">The update could not be downloaded. Check your connection and try again.</string>
     <string name="app_update_error_install">The update could not be installed. Please try again.</string>
+    <string name="app_update_error_signature">This update has a different signing key from the installed MELOFY app, so Android cannot install it over the current version. The update was skipped to stop the retry loop; future releases will install normally.</string>
+    <string name="app_update_signature_skipped_sub">Update skipped · incompatible signing key</string>
     <string name="app_update_retry">Retry</string>
     <string name="app_update_close">Close</string>
     <string name="app_update_checking_sub">Checking for updates…</string>

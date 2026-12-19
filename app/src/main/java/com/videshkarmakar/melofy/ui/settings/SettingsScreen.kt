@@ -521,7 +521,10 @@ fun SettingsScreen(
             R.string.app_update_downloading_sub,
             (updateState.fraction * 100).toInt(),
         )
-        is AppUpdateUiState.Failed -> stringResource(R.string.app_update_tap_retry_sub)
+        is AppUpdateUiState.Failed -> stringResource(
+            if (updateState.retryable) R.string.app_update_tap_retry_sub
+            else R.string.app_update_signature_skipped_sub,
+        )
         else -> textContext.getString(R.string.settings_app_update_sub, appVersionName(textContext))
     }
     val ytConnection by viewModel.ytConnection.collectAsStateWithLifecycle()
