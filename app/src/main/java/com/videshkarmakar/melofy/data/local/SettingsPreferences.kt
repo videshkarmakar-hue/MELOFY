@@ -233,8 +233,9 @@ data class MiscSettings(
     val preferProviderModules: Boolean = true,
     /** Preferred streaming quality when connected over Wi-Fi or Ethernet. */
     val wifiStreamingQuality: Int = 27,
-    /** Streaming quality over cellular data; [CELLULAR_QUALITY_AUTO] adapts to the link. */
-    val cellularStreamingQuality: Int = 5,
+    /** Streaming quality over cellular data; defaults to Hi-Res Lossless.
+     *  [CELLULAR_QUALITY_AUTO] adapts to the link instead. */
+    val cellularStreamingQuality: Int = 27,
     /** Preferred quality preset for downloads (27: 24/192, 7: 24/96, 6: 16/44.1, 5: 320k, -1: YouTube Music). */
     val downloadQuality: Int = 27,
     /** Optional studio-clarity curve. On by default; Bit-Perfect disables it. */
@@ -283,7 +284,7 @@ data class MiscSettings(
     /** Synced and plain lyrics centred instead of following each row's singer side. */
     val lyricsCentered: Boolean = false,
     /** Blend the end of one queued track into the beginning of the next.
-     *  Locked on: the stored key is ignored (see SettingsPreferences.settings). */
+     *  On by default; the user can turn it off in Settings. */
     val crossfadeEnabled: Boolean = true,
     /** When the queue runs out, keep playing similar songs (radio). Off = stop at the end. */
     val autoplaySimilarEnabled: Boolean = true,
@@ -687,7 +688,7 @@ class SettingsPreferences @Inject constructor(
                 cellularStreamingQuality = p.readSafely(Keys.CELLULAR_STREAMING_QUALITY)
                     ?.let { it.takeIf { q -> q == CELLULAR_QUALITY_AUTO } ?: normalizeStreamingQuality(it) }
                     ?: p.readSafely(Keys.LOSSLESS_QUALITY)?.let(::normalizeStreamingQuality)
-                    ?: 5,
+                    ?: 27,
                 downloadQuality = p.readSafely(Keys.DOWNLOAD_QUALITY)?.takeIf { it in DOWNLOAD_QUALITIES } ?: 27,
                 systemEffectsMode = p.readSafely(Keys.SYSTEM_EFFECTS_MODE) ?: false,
                 buttonNowPlayingEnabled = p.readSafely(Keys.BUTTON_NOW_PLAYING_ENABLED) ?: false,
@@ -712,12 +713,10 @@ class SettingsPreferences @Inject constructor(
                 lyricsOffsetMs = (p.readSafely(Keys.LYRICS_OFFSET_MS) ?: 0L).coerceIn(-10000L, 10000L),
                 lyricsFontScale = (p.readSafely(Keys.LYRICS_FONT_SCALE) ?: 1.0f).coerceIn(0.7f, 1.5f),
                 lyricsCentered = p.readSafely(Keys.LYRICS_CENTERED) ?: false,
-                // Crossfade is locked on at 5s: stored values are ignored so
-                // an old backup or a stale install cannot turn it off or
-                // change the duration.
-                crossfadeEnabled = true,
+                // Crossfade defaults on at 5s; stored user choices win.
+                crossfadeEnabled = p.readSafely(Keys.CROSSFADE_ENABLED) ?: true,
                 autoplaySimilarEnabled = p.readSafely(Keys.AUTOPLAY_SIMILAR_ENABLED) ?: true,
-                crossfadeSeconds = 5,
+                crossfadeSeconds = (p.readSafely(Keys.CROSSFADE_SECONDS) ?: 5).coerceIn(1, 12),
                 lyricsStyle = LyricsStyle.fromId(p.readSafely(Keys.LYRICS_STYLE)),
                 seekbarStyle = SeekbarStyle.fromId(p.readSafely(Keys.SEEKBAR_STYLE), p.readSafely(Keys.WAVY_SEEKBAR_ENABLED)),
                 wavySeekbarEnabled = SeekbarStyle.fromId(p.readSafely(Keys.SEEKBAR_STYLE), p.readSafely(Keys.WAVY_SEEKBAR_ENABLED)) == SeekbarStyle.WAVY,
@@ -1082,9 +1081,9 @@ class SettingsPreferences @Inject constructor(
             val q = quality.takeIf { it in STREAMING_QUALITIES } ?: 27
             if (it[Keys.CELLULAR_STREAMING_QUALITY] == null) {
                 // Preserve an existing one-profile preference on both networks the first time
-                // the user opens the new controls; fresh installs start cellular at 320 kbps.
+                // the user opens the new controls; fresh installs start cellular at Hi-Res.
                 it[Keys.CELLULAR_STREAMING_QUALITY] =
-                    it[Keys.LOSSLESS_QUALITY]?.let(::normalizeStreamingQuality) ?: 5
+                    it[Keys.LOSSLESS_QUALITY]?.let(::normalizeStreamingQuality) ?: 27
             }
             it[Keys.WIFI_STREAMING_QUALITY] = q
             // Keep the old preference in sync for downgrade compatibility.
@@ -1095,7 +1094,7 @@ class SettingsPreferences @Inject constructor(
     suspend fun setCellularStreamingQuality(quality: Int) {
         dataStore.edit {
             it[Keys.CELLULAR_STREAMING_QUALITY] =
-                quality.takeIf { it == CELLULAR_QUALITY_AUTO || it in STREAMING_QUALITIES } ?: 5
+                quality.takeIf { it == CELLULAR_QUALITY_AUTO || it in STREAMING_QUALITIES } ?: 27
         }
     }
 
@@ -1252,16 +1251,12 @@ class SettingsPreferences @Inject constructor(
         dataStore.edit { it[Keys.AUTOPLAY_SIMILAR_ENABLED] = enabled }
     }
 
-    // Locked settings: setters keep their signature for existing callers
-    // (phone and TV settings alike) but always persist the locked value.
     suspend fun setCrossfadeEnabled(enabled: Boolean) {
-        dataStore.edit {
-            it[Keys.CROSSFADE_ENABLED] = true
-        }
+        dataStore.edit { it[Keys.CROSSFADE_ENABLED] = enabled }
     }
 
     suspend fun setCrossfadeSeconds(seconds: Int) {
-        dataStore.edit { it[Keys.CROSSFADE_SECONDS] = 5 }
+        dataStore.edit { it[Keys.CROSSFADE_SECONDS] = seconds.coerceIn(1, 12) }
     }
 
     suspend fun setLyricsStyle(style: LyricsStyle) {

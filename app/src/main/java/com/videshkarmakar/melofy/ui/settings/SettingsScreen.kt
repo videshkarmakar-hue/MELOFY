@@ -1194,7 +1194,6 @@ fun SettingsScreen(
                                 },
                                 checked = misc.crossfadeEnabled,
                                 onCheckedChange = viewModel::setCrossfadeEnabled,
-                                enabled = false,
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "audio.crossfade"),
                             )
@@ -1204,7 +1203,6 @@ fun SettingsScreen(
                                 CrossfadeDurationRow(
                                     seconds = misc.crossfadeSeconds,
                                     onSecondsChange = viewModel::setCrossfadeSeconds,
-                                    enabled = false,
                                     position = position,
                                     isHighlighted = (highlightedSettingId == "audio.crossfade_duration"),
                                 )
