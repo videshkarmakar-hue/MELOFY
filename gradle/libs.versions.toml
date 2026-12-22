@@ -30,7 +30,7 @@ jsoup = "1.18.3"
 wearCompose = "1.5.0"
 wearComposeMaterial3 = "1.5.0"
 playServicesWearable = "18.2.0"
-wearTiles = "1.4.1"
+wearTiles = "1.6.2"
 wearWatchface = "1.2.1"
 
 [libraries]
