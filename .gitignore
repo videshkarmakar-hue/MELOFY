@@ -58,6 +58,11 @@ keystore_credentials.txt
 .gradle_home/
 # Bundled provider modules (.lwp packages)
 app/src/main/assets/modules/
+# Installation wizard build artifacts (installer/build_wizard.ps1 regenerates these)
+installer/staging/
+installer/_version.py
+dist/
+*.spec
 *.lwp
 tools/*
 provider.js

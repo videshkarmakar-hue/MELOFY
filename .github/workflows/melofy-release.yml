@@ -144,6 +144,15 @@ jobs:
             | tee /tmp/apksigner-certs.txt
           grep -F "SHA-256 digest: ${EXPECTED_SIGNER_SHA256}" /tmp/apksigner-certs.txt
 
+      # Hand the verified APK to the wizard job, which bundles it into the
+      # Windows Installation Wizard EXE attached to this same release.
+      - name: Upload APK for Installation Wizard
+        uses: actions/upload-artifact@v4
+        with:
+          name: melofy-apk
+          path: release/MELOFY-debug-${{ steps.version.outputs.VERSION }}.apk
+          if-no-files-found: error
+
       # 8. Publish GitHub Release
       - name: Publish MELOFY GitHub Release
         uses: softprops/action-gh-release@v2
@@ -170,3 +179,55 @@ jobs:
           draft: false
           prerelease: true
           make_latest: false
+
+  # Bundles the just-published APK + adb into MELOFY-Setup-<version>.exe and
+  # attaches it to the same release, so the wizard version, APK version and
+  # signing key can never drift apart. Runs on Windows because PyInstaller
+  # cannot cross-compile a .exe from Linux.
+  wizard:
+    name: Build Installation Wizard EXE
+    needs: build-and-release
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download release APK
+        uses: actions/download-artifact@v8
+        with:
+          name: melofy-apk
+          path: wizard-apk
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build MELOFY-Setup wizard EXE
+        id: wizard
+        shell: pwsh
+        run: |
+          $apk = Get-ChildItem wizard-apk -Filter *.apk | Select-Object -First 1
+          if (-not $apk) { throw 'Release APK artifact not found' }
+          $version = $apk.BaseName -replace '^MELOFY-debug-', ''
+          $sdkRoot = @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT, 'C:\Android\Sdk') |
+            Where-Object { $_ -and (Test-Path (Join-Path $_ 'platform-tools\adb.exe')) } |
+            Select-Object -First 1
+          if (-not $sdkRoot) { throw 'adb.exe not found in the runner Android SDK' }
+          .\installer\build_wizard.ps1 `
+            -ApkPath $apk.FullName `
+            -AdbDir (Join-Path $sdkRoot 'platform-tools') `
+            -Version $version `
+            -OutputDir release
+          "VERSION=$version" >> $env:GITHUB_OUTPUT
+          "TAG=v$version" >> $env:GITHUB_OUTPUT
+
+      - name: Attach wizard to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.wizard.outputs.TAG }}
+          files: release/*.exe
