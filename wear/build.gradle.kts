@@ -106,7 +106,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.androidx.palette)
 
-    implementation("androidx.wear:wear:1.3.0")
+    implementation("androidx.wear:wear:1.4.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
