@@ -20,7 +20,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import kotlinx.coroutines.delay
 import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.lifecycle.Lifecycle
@@ -326,17 +325,48 @@ private fun RootNavHost(navController: NavHostController) {
         navController = navController,
         startDestination = Screen.Splash.route,
         enterTransition = {
-            if (targetState.destination.route in restoredMotionRoutes) {
-                fadeIn(ExpressiveMotion.effectsDefault()) +
-                    scaleIn(ExpressiveMotion.spatialDefault(), initialScale = 0.92f) +
-                    slideInHorizontally(ExpressiveMotion.spatialDefault()) { it / 24 }
-            } else ExpressiveMotion.forwardEnter()
+            when {
+                // Splash handoff: the app fades/scales in as the splash zooms out.
+                initialState.destination.route == Screen.Splash.route ->
+                    fadeIn(
+                        androidx.compose.animation.core.tween(
+                            380,
+                            easing = androidx.compose.animation.core.CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f),
+                        ),
+                    ) + scaleIn(
+                        androidx.compose.animation.core.tween(
+                            380,
+                            easing = androidx.compose.animation.core.CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f),
+                        ),
+                        initialScale = 0.95f,
+                    )
+                targetState.destination.route in restoredMotionRoutes ->
+                    fadeIn(ExpressiveMotion.effectsDefault()) +
+                        scaleIn(ExpressiveMotion.spatialDefault(), initialScale = 0.92f) +
+                        slideInHorizontally(ExpressiveMotion.spatialDefault()) { it / 24 }
+                else -> ExpressiveMotion.forwardEnter()
+            }
         },
         exitTransition = {
-            if (targetState.destination.route in restoredMotionRoutes) {
-                fadeOut(ExpressiveMotion.effectsDefault()) +
-                    scaleOut(ExpressiveMotion.effectsDefault(), targetScale = 0.95f)
-            } else ExpressiveMotion.forwardExit()
+            when {
+                initialState.destination.route == Screen.Splash.route ->
+                    fadeOut(
+                        androidx.compose.animation.core.tween(
+                            420,
+                            easing = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0f, 0f, 1f),
+                        ),
+                    ) + scaleOut(
+                        androidx.compose.animation.core.tween(
+                            420,
+                            easing = androidx.compose.animation.core.CubicBezierEasing(0.2f, 0f, 0f, 1f),
+                        ),
+                        targetScale = 1.08f,
+                    )
+                targetState.destination.route in restoredMotionRoutes ->
+                    fadeOut(ExpressiveMotion.effectsDefault()) +
+                        scaleOut(ExpressiveMotion.effectsDefault(), targetScale = 0.95f)
+                else -> ExpressiveMotion.forwardExit()
+            }
         },
         popEnterTransition = {
             if (initialState.destination.route in restoredMotionRoutes) {
@@ -375,7 +405,6 @@ private fun RootNavHost(navController: NavHostController) {
 
             LaunchedEffect(gateTarget, gateViewModel.splashFinished) {
                 if (gateTarget != LaunchGateViewModel.GateTarget.Loading && gateViewModel.splashFinished) {
-                    delay(160) // let the last zoom fade settle into the handoff
                     openTarget()
                 }
             }
