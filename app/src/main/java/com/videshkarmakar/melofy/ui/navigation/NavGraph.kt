@@ -18,6 +18,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.lifecycle.Lifecycle
@@ -107,11 +110,14 @@ class LaunchGateViewModel @Inject constructor(
             initialValue = GateTarget.Loading,
         )
 
-    /** `null` until DataStore has loaded; the greeting only shows on `false`. */
-    val greetingSeen = sessionPreferences.greetingSeen
+    /** Splash hold (~4.5 s on the zoom splash before the app opens). Kept in
+     *  the gate — not the splash composable — so the hold survives recomposition
+     *  and the app never opens before the account flows have resolved. */
+    var splashFinished by mutableStateOf(false)
+        private set
 
-    fun markGreetingSeen() {
-        viewModelScope.launch { sessionPreferences.setGreetingSeen(true) }
+    fun markSplashFinished() {
+        splashFinished = true
     }
 }
 
@@ -347,11 +353,13 @@ private fun RootNavHost(navController: NavHostController) {
         },
     ) {
 
-        // Wait for stored account and addon settings to avoid flashing Login.
+        // Zoom splash on every cold start: waits for the stored account and
+        // addon settings, holds ~4.5 s while the logo/wordmark zoom, then
+        // auto-opens the target. SplashFinished is a floor, not the trigger —
+        // a slow gate still wins and the splash simply keeps zooming.
         composable(Screen.Splash.route) {
             val gateViewModel: LaunchGateViewModel = hiltViewModel()
             val gateTarget by gateViewModel.gateTarget.collectAsStateWithLifecycle()
-            val greetingSeen by gateViewModel.greetingSeen.collectAsStateWithLifecycle()
 
             fun openTarget() {
                 when (gateTarget) {
@@ -365,15 +373,14 @@ private fun RootNavHost(navController: NavHostController) {
                 }
             }
 
-            LaunchedEffect(gateTarget, greetingSeen) {
-                if (gateTarget != LaunchGateViewModel.GateTarget.Loading && greetingSeen == true) openTarget()
+            LaunchedEffect(gateTarget, gateViewModel.splashFinished) {
+                if (gateTarget != LaunchGateViewModel.GateTarget.Loading && gateViewModel.splashFinished) {
+                    delay(160) // let the last zoom fade settle into the handoff
+                    openTarget()
+                }
             }
 
-            // First launch only: greet the user between the system splash and
-            // the app. Continue persists the flag, which re-runs the effect above.
-            if (gateTarget != LaunchGateViewModel.GateTarget.Loading && greetingSeen == false) {
-                GreetingScreen(onContinue = gateViewModel::markGreetingSeen)
-            }
+            GreetingScreen(onFinished = gateViewModel::markSplashFinished)
         }
 
         composable(Screen.Login.route) {

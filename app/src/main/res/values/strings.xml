@@ -1571,9 +1571,6 @@
     <string name="settings_crash_reporting_sub">Send crash and error reports to Sentry to help fix bugs</string>
 
     <!-- First-run greeting -->
-    <string name="greeting_headline_first">Endless Music</string>
-    <string name="greeting_headline_second">Starts Here</string>
-    <string name="greeting_continue">Get Started</string>
 
     <!-- Developer credits -->
     <string name="credits_title">Developer Credits</string>
